@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "856034066054",
+    "project_id": "hanged-game-application",
+    "storage_bucket": "hanged-game-application.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:856034066054:android:77659b2830bf9305745b07",
+        "android_client_info": {
+          "package_name": "com.example.gameapplication"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDidly02G2Fffro-PJ6LdP6-oa7dFP9VK0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

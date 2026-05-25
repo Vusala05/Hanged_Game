@@ -1,0 +1,41 @@
+<resources>
+    <string name="app_name">GameApplication</string>
+    <string name="signIn">Sign In</string>
+    <string name="signUp">Sign Up</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="username">Username</string>
+    <string name="or">Or</string>
+    <string name="continue_guest">Continue as guest</string>
+    <string name="not_account">Don\'t have an account? </string>
+    <string name="have_account">Already have an account? </string>
+    <string name="ready_play">Ready to Play? </string>
+    <string name="info_text">Challenge your vocabulary skills with friends around the world</string>
+    <string name="new_room">+ Create New Room</string>
+    <string name="create_new_room">Create New Room</string>
+    <string name="hanged">Hanged</string>
+    <string name="welcome">Welcome, </string>
+    <string name="room_name">Room Name </string>
+    <string name="max_players">Maximum players </string>
+    <string name="language">Language</string>
+    <string name="difficulty">Difficulty</string>
+    <string name="easy">Easy</string>
+    <string name="medium">Medium</string>
+    <string name="hard">Hard</string>
+    <string name="max_character">/30 characters</string>
+    <string name="easy_info">Simple words, more time</string>
+    <string name="medium_info">Moderate challenge</string>
+    <string name="hard_info">Complex words, less time</string>
+    <string name="enter_room_name">Enter room name</string>
+    <string name="set_player_rule">Click on a slot to set maximum players (minimum 2 required)</string>
+
+
+
+    <string name="empty_field_text">The gallows are ready, but there is no room</string>
+
+
+
+
+
+
+</resources>

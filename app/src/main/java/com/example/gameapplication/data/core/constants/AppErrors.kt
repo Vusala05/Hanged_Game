@@ -1,0 +1,9 @@
+package com.example.gameapplication.data.core.constants
+
+object AppErrors {
+
+    val emptyField = "Fill password and email correctly"
+    val unknownError = "Unknown Error occurred"
+    val isRoomNameTooLong = "Room name cannot exceed 30 characters"
+
+}

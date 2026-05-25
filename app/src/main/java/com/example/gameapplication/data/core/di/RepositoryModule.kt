@@ -1,0 +1,37 @@
+package com.example.gameapplication.data.core.di
+
+import com.example.gameapplication.data.repository.HomeRepository
+import com.example.gameapplication.data.repository.SignInRepository
+import com.example.gameapplication.data.repository.SignUpRepository
+import com.example.gameapplication.domain.repositoryImpl.HomeRepositoryImpl
+import com.example.gameapplication.domain.repositoryImpl.SignInRepositoryImpl
+import com.example.gameapplication.domain.repositoryImpl.SignUpRepositoryImpl
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class RepositoryModule {
+
+    @Binds
+    @Singleton
+    abstract fun bindHomeRepository(
+        homeRepositoryImpl: HomeRepositoryImpl
+    ): HomeRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSignInRepository(
+        signInRepositoryImpl: SignInRepositoryImpl
+    ): SignInRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSignUpRepository(
+        signUpRepositoryImpl: SignUpRepositoryImpl
+    ): SignUpRepository
+
+}
