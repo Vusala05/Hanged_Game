@@ -1,6 +1,7 @@
 package com.example.gameapplication.presentation.ui.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.navigation3.runtime.entryProvider
@@ -21,7 +22,6 @@ fun MainRoutes(
     val currentUser = firebaseAuth.currentUser
     val startDestination = if(currentUser==null) AppRoutes.Auth.Splash else AppRoutes.DashBoard.Home
     val backStack = remember { mutableStateListOf<AppRoutes>(startDestination) }
-
     NavDisplay(
         backStack = backStack,
         entryProvider = entryProvider {
@@ -44,7 +44,9 @@ fun MainRoutes(
             }
            entry<AppRoutes.DashBoard.Home> {
                HomeView(
-                   navigateGame = {backStack.add(AppRoutes.DashBoard.Game)},
+                   navigateGame = { roomId,userId ->
+                       backStack.add(AppRoutes.DashBoard.Game(userId,roomId))
+                                  },
                    navigateHistory = {backStack.add(AppRoutes.DashBoard.History)},
                    navigateCreateRoom = {backStack.add(AppRoutes.DashBoard.CreateRoom)}
                )

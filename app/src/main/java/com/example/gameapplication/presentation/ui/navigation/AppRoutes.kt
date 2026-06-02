@@ -24,7 +24,7 @@ sealed interface AppRoutes : NavKey {
         object Home : DashBoard
 
         @Serializable
-        object Game : DashBoard
+        data class Game(val userId : String, val roomId : String) : DashBoard
 
         @Serializable
         object History : DashBoard

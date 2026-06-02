@@ -60,7 +60,7 @@ fun HomeContent(
         withStyle(style = BaseTheme.textStyle.t10Medium.toSpanStyle().copy(color = colors.onBackgroundText)) {
             append(stringResource(Strings.welcome))
         }
-        append(text = "Guest_12345")
+        append(text = state.currentUserName)
     }
     Scaffold(
         modifier = Modifier.fillMaxSize().background(color = colors.background),
@@ -147,9 +147,10 @@ fun HomeContent(
                 }
             }
             else{
-               Spacer(modifier = Modifier.height(BaseTheme.dimens.dp06))
+              // Spacer(modifier = Modifier.height(BaseTheme.dimens.dp06))
 
                 ContentPart(
+                  //  roomsList = RoomsUiModel.getMockRooms(),
                    roomsList = state.filteredRooms,
                     selectedItem = state.selectedFilter,
                     onStatusSelected = { status ->

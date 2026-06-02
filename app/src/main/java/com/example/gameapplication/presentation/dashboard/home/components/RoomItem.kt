@@ -38,7 +38,7 @@ fun RoomItem(
         colors = CardDefaults.cardColors(
             containerColor = colors.roomItemColor
         ),
-        border = BorderStroke(1.dp, colors.onBackgroundText)
+        border = BorderStroke(1.dp, Color.DarkGray)
     ) {
         Row(
             modifier = Modifier
@@ -49,7 +49,7 @@ fun RoomItem(
         ) {
 
             Column (
-                horizontalAlignment = Alignment.CenterHorizontally,
+                horizontalAlignment = Alignment.Start,
                 verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp03),
                 modifier = Modifier.weight(1f)
             ) {

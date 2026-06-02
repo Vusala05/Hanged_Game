@@ -23,7 +23,8 @@ data class AppColors(
     val topBarColor : Color,
     val darkGray : Color,
     val roomItemColor : Color,
-    val segmentLabelColor : Color
+    val segmentLabelColor : Color,
+    val lightGray : Color
 
 )
 
@@ -42,7 +43,8 @@ val darkModeColor = AppColors(
     topBarColor = topBarColor,
     darkGray = darkGrey,
     roomItemColor = roomItemColor,
-    segmentLabelColor = SegmentLabelColor
+    segmentLabelColor = SegmentLabelColor,
+    lightGray = lightGray
 )
 
 val lightColorMode = AppColors(
@@ -60,10 +62,7 @@ val lightColorMode = AppColors(
     topBarColor = topBarColor,
     darkGray = darkGrey,
     roomItemColor = roomItemColor,
-    segmentLabelColor = SegmentLabelColor
-
-
-
-
+    segmentLabelColor = SegmentLabelColor,
+    lightGray = lightGray
 
 )

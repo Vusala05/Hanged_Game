@@ -40,6 +40,7 @@ object HomeContract {
         val rooms: List<RoomsUiModel> = emptyList(),
         val filteredRooms: List<RoomsUiModel> = emptyList(),
         val selectedFilter: RoomStatus = RoomStatus.WAITING,
+        val currentUserName : String = "Unknown User"
     )
 
 

@@ -8,7 +8,7 @@ import com.example.gameapplication.presentation.ui.navigation.AppRoutes
 
 @Composable
 fun HomeView(
-    navigateGame : ()-> Unit,
+    navigateGame : (String, String)-> Unit,
     navigateCreateRoom : () -> Unit,
     navigateHistory : () -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
@@ -18,7 +18,7 @@ HomeContent(
     postIntent = viewModel::onIntent,
     effect = viewModel.effect,
     state = state,
-    navigateGame = { navigateGame()},
+    navigateGame = { navigateGame("","")},
     onNavigateRoomCreate = {navigateCreateRoom()},
     navigationHistory = {navigateHistory()}
 )

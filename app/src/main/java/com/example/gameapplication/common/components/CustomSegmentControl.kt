@@ -35,13 +35,13 @@ fun <T : SegmentItem> CustomSegmentControl(
             .fillMaxWidth()
             .height(BaseTheme.dimens.SegmentLabelHeight)
             .background(
-                color = colors.segmentLabelColor,
+                color = colors.roomItemColor,
                 shape = RoundedCornerShape(BaseTheme.dimens.segmentLabelRadius)
             )
-            .border(width = 0.3.dp, color = colors.onSecondaryColor,
+            .border(width = 0.3.dp, color = Color.DarkGray,
                 shape = RoundedCornerShape(BaseTheme.dimens.segmentLabelRadius)),
            //.padding(BaseTheme.dimens.dp02),
-        horizontalArrangement = Arrangement.Center,
+        horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp07),
         verticalAlignment = Alignment.CenterVertically
     ){
         items.forEach { item ->

@@ -5,6 +5,8 @@ import com.example.gameapplication.data.core.constants.AppErrors
 import com.example.gameapplication.data.core.constants.FirebaseConstants
 import com.example.gameapplication.data.core.util.saveUser
 import com.example.gameapplication.data.repository.SignUpRepository
+import com.example.gameapplication.domain.SessionManager
+import com.example.gameapplication.domain.UserSession
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
@@ -12,7 +14,8 @@ import javax.inject.Inject
 
 class SignUpRepositoryImpl @Inject constructor(
     private val firebaseAuth: FirebaseAuth,
-    private val firebaseFirestore: FirebaseFirestore
+    private val firebaseFirestore: FirebaseFirestore,
+    val sessionManager: SessionManager
 ) : SignUpRepository {
 
     private val collection = firebaseFirestore.collection(FirebaseConstants.users)
@@ -35,6 +38,11 @@ class SignUpRepositoryImpl @Inject constructor(
                 email = email,
                 isGuest = false
             )
+            /*sessionManager.currentUser = UserSession(
+                userName = username,
+                userId = user.uid,
+                isGuest = false
+            )*/
 
             ContentState.Success(Unit)
 

@@ -22,6 +22,7 @@
     <string name="easy">Easy</string>
     <string name="medium">Medium</string>
     <string name="hard">Hard</string>
+    <string name="leave">Leave</string>
     <string name="max_character">/30 characters</string>
     <string name="easy_info">Simple words, more time</string>
     <string name="medium_info">Moderate challenge</string>

@@ -1,10 +1,15 @@
 package com.example.gameapplication.presentation.dashboard.home
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.gameapplication.data.core.ContentState
+import com.example.gameapplication.domain.SessionManager
 import com.example.gameapplication.domain.usecases.GetAllRoomsUseCase
+import com.example.gameapplication.domain.usecases.JoinRoomUseCase
+import com.example.gameapplication.domain.usecases.ObserveRoomUpdateUseCase
 import com.example.gameapplication.presentation.dashboard.home.util.RoomStatus
+import com.example.gameapplication.presentation.dashboard.home.util.updateWith
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,7 +21,10 @@ import javax.inject.Inject
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    val getAllRoomsUseCase: GetAllRoomsUseCase
+    val getAllRoomsUseCase: GetAllRoomsUseCase,
+    val joinRoomUseCase: JoinRoomUseCase,
+    val observeRoomUpdateUseCase: ObserveRoomUpdateUseCase,
+    val sessionManager: SessionManager
 ) : ViewModel() {
 
 
@@ -25,9 +33,11 @@ class HomeViewModel @Inject constructor(
 
     private val _effect = MutableSharedFlow<HomeContract.Effect>()
     val effect = _effect.asSharedFlow()
-
+    val currentUserName  = sessionManager.currentUser?.userName ?:"Unknown User"
     init {
+        _state.update { it.copy(currentUserName = currentUserName  ) }
         loadFilteredRooms(RoomStatus.WAITING.code)
+        observeRoomUpdate()
     }
 
 
@@ -51,6 +61,7 @@ class HomeViewModel @Inject constructor(
             when(val res = getAllRoomsUseCase(statusCode)) {
                 is ContentState.Error -> {
                     _effect.emit(HomeContract.Effect.ShowError(res.message))
+                    Log.e("ERRORRR", res.message)
                     _state.update { it.copy(isLoading = false) }
                 }
                 is ContentState.Success -> {
@@ -58,6 +69,18 @@ class HomeViewModel @Inject constructor(
                     _state.update { it.copy(filteredRooms = rooms, isLoading = false) }
                 }
 
+            }
+        }
+    }
+
+    private fun observeRoomUpdate() {
+        viewModelScope.launch {
+            observeRoomUpdateUseCase().collect { updatedRoomModel ->
+             _state.update { currentState ->
+                val updatedData = currentState.filteredRooms.map { it.updateWith(updatedRoomModel) }
+                currentState.copy(filteredRooms = updatedData)
+
+             }
             }
         }
     }
