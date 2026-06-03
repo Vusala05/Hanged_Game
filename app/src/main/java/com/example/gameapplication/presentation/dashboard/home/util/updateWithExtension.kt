@@ -19,7 +19,7 @@ fun RoomsUiModel.updateWith(roomUpdateResponse: RoomUpdateResponse) : RoomsUiMod
            else -> this.playerCount
         }
 
-    val updatedStatus = if(playerCount > this.maxPlayers) RoomStatus.FULL else RoomStatus.WAITING
+    val updatedStatus = if(playerCount == this.maxPlayers) RoomStatus.FULL else RoomStatus.WAITING
 
 
     return this.copy(

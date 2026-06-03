@@ -42,7 +42,7 @@ fun HomeContent(
  postIntent: (HomeContract.Intent) -> Unit,
  effect: SharedFlow<HomeContract.Effect>,
  state: HomeContract.State,
- navigateGame : (String) -> Unit,
+ navigateGame : () -> Unit,
  navigationHistory : () -> Unit
 ){
     val colors = LocalColors.current
@@ -52,6 +52,10 @@ fun HomeContent(
             when(it){
                 is HomeContract.Effect.ShowError ->{
                     Toast.makeText(context,it.message, Toast.LENGTH_SHORT).show()
+
+                }
+                is HomeContract.Effect.NavigateGame -> {
+                    navigateGame()
                 }
             }
         }
@@ -147,18 +151,13 @@ fun HomeContent(
                 }
             }
             else{
-              // Spacer(modifier = Modifier.height(BaseTheme.dimens.dp06))
-
                 ContentPart(
-                  //  roomsList = RoomsUiModel.getMockRooms(),
                    roomsList = state.filteredRooms,
                     selectedItem = state.selectedFilter,
                     onStatusSelected = { status ->
                         postIntent(HomeContract.Intent.OnFilterStatusChange(status))
                     },
-                    onCLickRoom = {
-                        navigateGame(it)
-                    },
+                    postIntent = postIntent
                 )
             }
 

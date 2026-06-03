@@ -1,5 +1,8 @@
 package com.example.gameapplication.data.socket
 
+import android.util.Log
+import com.example.gameapplication.data.core.ContentState
+import com.example.gameapplication.data.core.constants.AppErrors
 import com.example.gameapplication.data.model.roomModels.RoomUpdateResponse
 import javax.inject.Inject
 import io.socket.client.Socket
@@ -14,6 +17,15 @@ class SocketService @Inject constructor(val socket:Socket) {
 
     fun connect() {
         if(!isConnected) {
+            Log.d("SOCKET", "Trying to connect...")
+
+            socket.on(Socket.EVENT_CONNECT) {
+                Log.d("SOCKET", "Connected")
+            }
+
+            socket.on(Socket.EVENT_CONNECT_ERROR) { args ->
+                Log.e("SOCKET", "Connection error: ${args.firstOrNull()}")
+            }
             socket.connect()
             isConnected = true
         }
@@ -25,12 +37,18 @@ class SocketService @Inject constructor(val socket:Socket) {
     }
 
     fun Socket.emitJson(event: String, vararg pairs : Pair<String, Any>){
-        val json = JSONObject().apply {
-            pairs.forEach { (key,value)->
-             put(key,value)
+        try {
+            val json = JSONObject().apply {
+                pairs.forEach { (key,value)->
+                    put(key,value)
+                }
             }
+            this.emit(event,json)
+            ContentState.Success(Unit)
+
+        } catch (e: Exception){
+            ContentState.Error(e.localizedMessage ?: AppErrors.unknownError)
         }
-        this.emit(event,json)
 
     }
 
@@ -40,7 +58,7 @@ class SocketService @Inject constructor(val socket:Socket) {
         username : String,
         difficulty : String,
         language : String) {
-      socket.emitJson(event = "joinRoom",
+        socket.emitJson(event = "joinRoom",
           "roomId" to roomId,
           "userId" to userId,
           "username" to username,
@@ -112,10 +130,12 @@ class SocketService @Inject constructor(val socket:Socket) {
     fun observeRoomUpdates(): Flow<RoomUpdateResponse> = callbackFlow {
         val listener = Emitter.Listener { args ->
             val json = args[0] as JSONObject
+            Log.d("SOCKET_DATA", json.toString())
+
             val update = RoomUpdateResponse(
                 roomId = json.getString("roomId"),
                 userId = json.getString("userId"),
-                action = json.getString("action")
+                action = json.optString("type")
             )
             trySend(update)
         }

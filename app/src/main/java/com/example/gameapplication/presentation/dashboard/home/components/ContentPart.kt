@@ -21,6 +21,7 @@ import com.example.gameapplication.common.components.CustomSegmentControl
 import com.example.gameapplication.domain.uimodel.RoomsUiModel
 import com.example.gameapplication.presentation.core.BaseTheme
 import com.example.gameapplication.presentation.core.Drawables
+import com.example.gameapplication.presentation.dashboard.home.HomeContract
 import com.example.gameapplication.presentation.dashboard.home.util.RoomStatus
 import com.example.gameapplication.presentation.ui.theme.LocalColors
 
@@ -29,8 +30,8 @@ fun ContentPart(
     modifier: Modifier = Modifier,
     roomsList: List<RoomsUiModel>,
     selectedItem : RoomStatus,
+    postIntent : (HomeContract.Intent) -> Unit,
     onStatusSelected : (RoomStatus) -> Unit,
-    onCLickRoom : (String) -> Unit
 ){
     val colors = LocalColors.current
     Column(modifier = modifier.fillMaxSize()
@@ -78,16 +79,13 @@ fun ContentPart(
                 val room = roomsList[index]
 
                 RoomItem(
-                    roomName = room.roomName,
-                    roomId = room.roomId,
-                    playerCount = "${room.playerCount}/${room.maxPlayers}",
-                    timeAgo = room.createdAt,
-                    difficulty = room.difficulty,
-                    language = room.language,
+                    room = room,
                     status = RoomStatus.getStatusFRomServerString(room.status),
-                    onRoomClick = { onCLickRoom(it)}
-                )
+                    onRoomClick = {
+                        postIntent(HomeContract.Intent.OnClickRoom(it))
+
             }
+                )
 
         }
 
@@ -96,4 +94,5 @@ fun ContentPart(
     }
 
 
+}
 }

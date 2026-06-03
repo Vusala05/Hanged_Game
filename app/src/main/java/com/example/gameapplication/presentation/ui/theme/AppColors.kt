@@ -24,7 +24,10 @@ data class AppColors(
     val darkGray : Color,
     val roomItemColor : Color,
     val segmentLabelColor : Color,
-    val lightGray : Color
+    val lightGray : Color,
+    val defaultKeyColor : Color,
+    val correctKeyColor : Color,
+    val wrongKeyColor : Color
 
 )
 
@@ -44,7 +47,10 @@ val darkModeColor = AppColors(
     darkGray = darkGrey,
     roomItemColor = roomItemColor,
     segmentLabelColor = SegmentLabelColor,
-    lightGray = lightGray
+    lightGray = lightGray,
+    defaultKeyColor = defaultKey,
+    correctKeyColor = correctKey,
+    wrongKeyColor = wrongKey
 )
 
 val lightColorMode = AppColors(
@@ -63,6 +69,9 @@ val lightColorMode = AppColors(
     darkGray = darkGrey,
     roomItemColor = roomItemColor,
     segmentLabelColor = SegmentLabelColor,
-    lightGray = lightGray
+    lightGray = lightGray,
+    defaultKeyColor = defaultKey,
+    correctKeyColor = correctKey,
+    wrongKeyColor = wrongKey
 
 )

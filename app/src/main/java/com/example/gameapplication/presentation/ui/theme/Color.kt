@@ -26,6 +26,12 @@ val secondaryColor = Color(0xFFA00100)
 val iconColor = Color(0xFFACAFB0)
 val stateSurfaceColor = Color(0xFFADAFAF)
 
+val defaultKey = Color(0xFF2E3740)
+
+val correctKey = Color(0xFF305B31)
+
+val wrongKey = Color(0xFFC50000)
+
 val lightGray = Color(0xFFADAFAF)
 
 val Purple40 = Color(0xFF6650a4)

@@ -20,11 +20,15 @@ import com.example.gameapplication.common.components.CustomTopBar
 import com.example.gameapplication.presentation.core.BaseTheme
 import com.example.gameapplication.presentation.core.Drawables
 import com.example.gameapplication.presentation.core.Strings
+import com.example.gameapplication.presentation.dashboard.home.HomeContract
 import com.example.gameapplication.presentation.ui.theme.LocalColors
+import kotlinx.coroutines.flow.SharedFlow
 
 @Composable
 fun GameContent(
-
+    state: GameContract.State,
+    postIntent: (GameContract.Intent) -> Unit,
+    effect: SharedFlow<GameContract.Effect>,
     onNavigateBack : () -> Unit
 ){
     val colors = LocalColors.current

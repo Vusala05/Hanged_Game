@@ -17,15 +17,20 @@ data class RoomData(
 data class RoomsModel(
     val roomId: String?,
     val roomName: String?,
-    val createdAt: String?,
+    val createdAt: CreatedAt?,
     val difficulty: String?,
     val language: String?,
     val maxPlayers: Int?,
     val playerCount: Int?,
     val status: String?,
     val hasWinner: Boolean?,
-    val winner: String?,
+    val winner: String?=null,
     val word: String?,
     val wrongGuesses: Int?
 ){
 }
+@Serializable
+data class CreatedAt(
+    val _seconds: Long?,
+    val _nanoseconds: Int?
+)

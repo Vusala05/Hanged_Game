@@ -5,9 +5,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.gameapplication.data.core.ContentState
 import com.example.gameapplication.domain.SessionManager
+import com.example.gameapplication.domain.uimodel.RoomsUiModel
 import com.example.gameapplication.domain.usecases.GetAllRoomsUseCase
 import com.example.gameapplication.domain.usecases.JoinRoomUseCase
 import com.example.gameapplication.domain.usecases.ObserveRoomUpdateUseCase
+import com.example.gameapplication.presentation.dashboard.game.GameContract
 import com.example.gameapplication.presentation.dashboard.home.util.RoomStatus
 import com.example.gameapplication.presentation.dashboard.home.util.updateWith
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -33,10 +35,16 @@ class HomeViewModel @Inject constructor(
 
     private val _effect = MutableSharedFlow<HomeContract.Effect>()
     val effect = _effect.asSharedFlow()
-    val currentUserName  = sessionManager.currentUser?.userName ?:"Unknown User"
+
+
+
+
+
+
+
     init {
-        _state.update { it.copy(currentUserName = currentUserName  ) }
-        loadFilteredRooms(RoomStatus.WAITING.code)
+        observeCurrentUser()
+        //loadFilteredRooms()
         observeRoomUpdate()
     }
 
@@ -47,10 +55,19 @@ class HomeViewModel @Inject constructor(
                 _state.update { it.copy(selectedFilter = intent.status) }
                 loadFilteredRooms(intent.status.code)
             }
+            is HomeContract.Intent.OnClickRoom -> {
+                Log.e("GAME_LOG" , intent.roomsUiModel.roomId)
+                Log.e("GAME_LOG" , intent.roomsUiModel.roomName)
+
+                joinRoomHandle(intent.roomsUiModel)
+            }
+
 
             is HomeContract.Intent.OnLogoutClick -> {
 
             }
+
+
         }
     }
 
@@ -73,14 +90,52 @@ class HomeViewModel @Inject constructor(
         }
     }
 
+    private fun joinRoomHandle(room : RoomsUiModel) {
+
+        if (_state.value.currentUserId.isEmpty())
+            return
+        viewModelScope.launch {
+         _state.update { it.copy(isLoading = true, pendingRoomId = room.roomId) }
+             joinRoomUseCase(
+                roomId = room.roomId,
+                userId = _state.value.currentUserId,
+                userName = _state.value.currentUserName,
+                difficulty = room.difficulty,
+                language = room.language
+            )
+
+            Log.e("GAME_LOG",  "Handle olundu")
+
+        }
+    }
     private fun observeRoomUpdate() {
         viewModelScope.launch {
             observeRoomUpdateUseCase().collect { updatedRoomModel ->
+                Log.e("SOCKET_DATA",updatedRoomModel.action ?:"no action")
              _state.update { currentState ->
                 val updatedData = currentState.filteredRooms.map { it.updateWith(updatedRoomModel) }
+                 if(currentState.pendingRoomId == updatedRoomModel.roomId &&
+                     updatedRoomModel.userId == currentState.currentUserId &&
+                     updatedRoomModel.action == "join"){
+                     _effect.emit(HomeContract.Effect.NavigateGame)
+                 }
+                 Log.e("GAME_LOG", updatedRoomModel.action ?: "Empty Action")
                 currentState.copy(filteredRooms = updatedData)
 
              }
+            }
+        }
+    }
+
+    private fun observeCurrentUser(){
+        viewModelScope.launch {
+            sessionManager.observeUserInfo().collect { user ->
+            if(user != null){
+                _state.update { it.copy(currentUserId = user.userId, currentUserName = user.userName) }
+                loadFilteredRooms(RoomStatus.WAITING.code)
+            } else{
+                //handle naviqasiya
+            }
             }
         }
     }

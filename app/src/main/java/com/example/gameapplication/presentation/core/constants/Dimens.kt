@@ -27,6 +27,9 @@ object Dimens {
     val personIconHeight = 17.47.dp
     val personIconWidth = 17.64.dp
 
+    val keyBtnHeight = 41.dp
+    val keyBtnWidth = 34.dp
+
     val roomFieldHeight = 67.dp
     val roomFieldWidth = 355.dp
 

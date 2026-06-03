@@ -7,31 +7,16 @@ import com.google.rpc.Status
 object HomeContract {
 
     sealed interface Intent {
+        data class OnFilterStatusChange(val status: RoomStatus) : Intent
+        object OnLogoutClick : Intent
 
-           // data object LoadRooms : Intent
-
-           // data object OnCreateRoomClick : Intent
-
-           // data class OnJoinRoomClick(val roomId: String) : Intent
-
-            data class OnFilterStatusChange(val status: RoomStatus) : Intent
-
-           // data object OnHistoryClick : Intent
-
-            object OnLogoutClick : Intent
+        data class OnClickRoom (val roomsUiModel: RoomsUiModel) : Intent
         }
 
     sealed interface Effect {
 
-           // object NavigateToCreateRoom : Effect
-
-            //data class NavigateToGame(val roomId: String) : Effect
-
-           // object NavigateToHistory : Effect
-
-           // object NavigateToAuth : Effect
-
-            data class ShowError(val message: String) : Effect
+        data class ShowError(val message: String) : Effect
+        data object NavigateGame : Effect
 
     }
 
@@ -40,7 +25,9 @@ object HomeContract {
         val rooms: List<RoomsUiModel> = emptyList(),
         val filteredRooms: List<RoomsUiModel> = emptyList(),
         val selectedFilter: RoomStatus = RoomStatus.WAITING,
-        val currentUserName : String = "Unknown User"
+        val currentUserName : String = "Unknown User",
+        val currentUserId : String = "",
+        val pendingRoomId  : String? = null
     )
 
 
