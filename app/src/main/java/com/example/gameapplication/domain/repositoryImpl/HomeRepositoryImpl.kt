@@ -4,6 +4,7 @@ import android.util.Log
 import com.example.gameapplication.data.core.ContentState
 import com.example.gameapplication.data.core.constants.AppErrors
 import com.example.gameapplication.data.mappers.toUiModel
+import com.example.gameapplication.data.model.SocketEventResponse
 import com.example.gameapplication.data.model.roomModels.RoomUpdateResponse
 import com.example.gameapplication.data.repository.HomeRepository
 import com.example.gameapplication.data.service.ApiService
@@ -45,7 +46,7 @@ class HomeRepositoryImpl @Inject constructor(
             language = language)
     }
 
-    override fun roomUpdateEvent(): Flow<RoomUpdateResponse> {
+    override fun roomUpdateEvent(): Flow<SocketEventResponse.RoomUpdateResponse> {
           return socketService.observeRoomUpdates()
     }
 }

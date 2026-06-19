@@ -9,7 +9,6 @@ import com.example.gameapplication.domain.uimodel.RoomsUiModel
 import com.example.gameapplication.domain.usecases.GetAllRoomsUseCase
 import com.example.gameapplication.domain.usecases.JoinRoomUseCase
 import com.example.gameapplication.domain.usecases.ObserveRoomUpdateUseCase
-import com.example.gameapplication.presentation.dashboard.game.GameContract
 import com.example.gameapplication.presentation.dashboard.home.util.RoomStatus
 import com.example.gameapplication.presentation.dashboard.home.util.updateWith
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -37,11 +36,6 @@ class HomeViewModel @Inject constructor(
     val effect = _effect.asSharedFlow()
 
 
-
-
-
-
-
     init {
         observeCurrentUser()
         //loadFilteredRooms()
@@ -65,6 +59,10 @@ class HomeViewModel @Inject constructor(
 
             is HomeContract.Intent.OnLogoutClick -> {
 
+            }
+
+            is HomeContract.Intent.OnClickInfo -> {
+                _state.update { it.copy(isBottomSheetVisible = intent.visibility) }
             }
 
 
@@ -103,6 +101,7 @@ class HomeViewModel @Inject constructor(
                 difficulty = room.difficulty,
                 language = room.language
             )
+            _state.update {it.copy(difficulty = room.difficulty, language = room.language, maxPlayerCount = room.maxPlayers)}
 
             Log.e("GAME_LOG",  "Handle olundu")
 
@@ -114,10 +113,17 @@ class HomeViewModel @Inject constructor(
                 Log.e("SOCKET_DATA",updatedRoomModel.action ?:"no action")
              _state.update { currentState ->
                 val updatedData = currentState.filteredRooms.map { it.updateWith(updatedRoomModel) }
+                 val updatedRoom = updatedData.find { it.roomId == _state.value.pendingRoomId }
                  if(currentState.pendingRoomId == updatedRoomModel.roomId &&
                      updatedRoomModel.userId == currentState.currentUserId &&
                      updatedRoomModel.action == "join"){
-                     _effect.emit(HomeContract.Effect.NavigateGame)
+                     _effect.emit(HomeContract.Effect.NavigateGame(
+                         roomId = _state.value.pendingRoomId!!,
+                         language = _state.value.language,
+                         difficulty = _state.value.difficulty,
+                         currentPlayersCount = updatedRoom?.playerCount ?: 0,
+                          playersMaxCount = _state.value.maxPlayerCount ))
+
                  }
                  Log.e("GAME_LOG", updatedRoomModel.action ?: "Empty Action")
                 currentState.copy(filteredRooms = updatedData)

@@ -1,29 +1,51 @@
 package com.example.gameapplication.presentation.dashboard.game
 
+import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import com.example.gameapplication.common.components.AppButton
 import com.example.gameapplication.common.components.CustomTopBar
+import com.example.gameapplication.data.model.gameDetailModels.Game
 import com.example.gameapplication.presentation.core.BaseTheme
 import com.example.gameapplication.presentation.core.Drawables
 import com.example.gameapplication.presentation.core.Strings
-import com.example.gameapplication.presentation.dashboard.home.HomeContract
+import com.example.gameapplication.presentation.dashboard.game.components.ExitGameBottomSheetContent
+import com.example.gameapplication.presentation.dashboard.game.components.KeyboardSection
+import com.example.gameapplication.presentation.dashboard.game.components.LobbyBottomSheetContent
+import com.example.gameapplication.presentation.dashboard.game.components.TimerProgressBar
 import com.example.gameapplication.presentation.ui.theme.LocalColors
 import kotlinx.coroutines.flow.SharedFlow
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GameContent(
     state: GameContract.State,
@@ -33,6 +55,16 @@ fun GameContent(
 ){
     val colors = LocalColors.current
     val context = LocalContext.current
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    LaunchedEffect(effect) {
+        effect.collect {
+            when(it){
+                is GameContract.Effect.ShowError ->{
+                    Toast.makeText(context,it.message, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
     Scaffold(
         topBar = {
             CustomTopBar(
@@ -44,7 +76,7 @@ fun GameContent(
                         modifier = Modifier
                             .size(BaseTheme.dimens.iconSize)
                             .clickable{
-                                onNavigateBack()
+                                postIntent(GameContract.Intent.OnBackClick(visibility = true))
                             },
                         tint = Color.Unspecified
                     )
@@ -62,8 +94,7 @@ fun GameContent(
                             modifier = Modifier.size(BaseTheme.dimens.iconSize),
                             tint = Color.Unspecified
                         )
-                        //Api la gelen
-                        Text(text = stringResource(Strings.easy),
+                        Text(text = state.difficulty,
                             style = BaseTheme.textStyle.t12.copy(color = colors.onBackgroundText ))
 
                     }
@@ -76,13 +107,15 @@ fun GameContent(
                             modifier = Modifier.size(BaseTheme.dimens.iconSize),
                             tint = Color.Unspecified
                         )
-                        //Api la gelen
-                        Text(text = "En",
+                        Text(text = state.language,
                             style = BaseTheme.textStyle.t12.copy(color = colors.onBackgroundText ))
 
                     }
 
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(
+                    Row( modifier = Modifier.clickable{
+                        postIntent(GameContract.Intent.OnGroupClick(visibility = true))
+                    },
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(
                         BaseTheme.dimens.dp01)) {
                         Icon(
                             painter = painterResource(Drawables.user_group_icon),
@@ -90,8 +123,7 @@ fun GameContent(
                             modifier = Modifier.size(BaseTheme.dimens.iconSize),
                             tint = Color.Unspecified
                         )
-                        //Api la gelen
-                        Text(text = "4/4",
+                        Text(text = "${state.currentPlayersCount}/${state.maxPlayersCount}",
                             style = BaseTheme.textStyle.t12.copy(color = colors.onBackgroundText ))
 
                     }
@@ -104,7 +136,7 @@ fun GameContent(
                             modifier = Modifier.size(BaseTheme.dimens.iconSize),
                             tint = colors.onBackgroundText
                         )
-                        //Api la gelen
+                        //Bunu ozumuz handle etmeliyik necese
                         Text(text = "30s",
                             style = BaseTheme.textStyle.t12.copy(color = colors.onBackgroundText ))
 
@@ -118,10 +150,151 @@ fun GameContent(
             )
         }
     ) { innerPadding ->
-        Column(modifier = Modifier.padding(innerPadding)) {
+        Column(modifier = Modifier
+            .padding(innerPadding)
+            .fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally) {
 
+            Spacer(modifier = Modifier.height(BaseTheme.dimens.dp08))
+
+            Box(
+                modifier = Modifier
+                    .wrapContentWidth()
+                    .background(Color(0xFFADAFAF), RoundedCornerShape(BaseTheme.dimens.dp03))
+                   .padding(horizontal = BaseTheme.dimens.dp09, vertical = BaseTheme.dimens.dp02),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = stringResource(state.statusMessage),
+                    color = colors.onSecondaryColor,
+                    style = BaseTheme.textStyle.t12Bold
+                )
+            }
+
+            Spacer(modifier = Modifier.height(BaseTheme.dimens.dp03))
+
+            TimerProgressBar(
+                totalSeconds = 30,
+                isTimerRunning = state.isGameStarted,
+                onTimeUp = {
+                    //oyun qurtaranda olacaq action
+                },
+            )
+            Spacer(modifier = Modifier.height(BaseTheme.dimens.dp12))
+
+            Box(
+                modifier = Modifier
+                    .size(width = BaseTheme.dimens.gameContainerWidth, height = BaseTheme.dimens.gameContainerHeight )
+                    .background(Color(0xFF2E3740), RoundedCornerShape(BaseTheme.dimens.dp08)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(painter = painterResource(if(state.isGameStarted) Drawables.hanged else Drawables.waiting),
+                       contentDescription = null,
+                       modifier = Modifier.size(BaseTheme.dimens.gameContainerIconWidth, BaseTheme.dimens.gameContainerIconHeight))
+            }
+
+            Spacer(modifier = Modifier.height(BaseTheme.dimens.dp35))
+
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = BaseTheme.dimens.dp21),
+                horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp08)
+            ) {
+                repeat(7) {
+                    Box(
+                        modifier = Modifier
+                            //.padding(horizontal = BaseTheme)
+                            .width(BaseTheme.dimens.dp14)
+                            .height(BaseTheme.dimens.dpHalf)
+                            .background(colors.onBackgroundText)
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.weight(1f))
+
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = BaseTheme.dimens.dp05),
+                horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp05),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                val buttonColor =
+                    if (state.isUserReady) Color(0xFFA00100) else Color(0xFFC40001).copy(alpha = 0.5f)
+                val buttonText = if (state.isUserReady) stringResource(Strings.cancel) else stringResource(Strings.ready)
+                val buttonTextColor = if (state.isUserReady) colors.onSecondaryColor else colors.onSecondaryColor.copy(alpha = 0.5f)
+
+                AppButton(
+                    modifier = Modifier.weight(1f).height(BaseTheme.dimens.dp21),
+                    text = buttonText,
+                    textColor = buttonTextColor,
+                    borderColor = colors.secondaryColor,
+                    enabled = true,
+                    buttonContainerColor = buttonColor,
+                    buttonDisableContainerColor = null,
+                    action = {
+                        postIntent(GameContract.Intent.OnReadyUpdateClick(state.isUserReady))
+                    }
+                )
+
+                Box(
+                    modifier = Modifier
+                        .size(BaseTheme.dimens.circleIconSize)
+                        .background(if(state.isGuessWordTime) Color(0xFFA00100) else Color(0xFFA00100).copy(alpha = 0.5f), RoundedCornerShape(
+                            BaseTheme.dimens.dp25))
+                        .border(width = BaseTheme.dimens.dpHalf, color = if(state.isGuessWordTime)colors.secondaryColor else colors.secondaryColor.copy(alpha = 0.5f), shape = CircleShape)
+                        .clickable { },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        painter = painterResource(Drawables.question),
+                        contentDescription = null,
+                        modifier = Modifier.size(width = BaseTheme.dimens.questionSignWidth, height = BaseTheme.dimens.questionSignHeight),
+                        tint = if(state.isGuessWordTime) colors.onSecondaryColor else colors.onSecondaryColor.copy(alpha = 0.5f)
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(BaseTheme.dimens.dp06))
+
+            KeyboardSection (
+                state = state,
+                onKeyClick = {})
+            Spacer(modifier = Modifier.height(BaseTheme.dimens.dp04))
+
+            if(state.isLobbyBottomSheetVisible){
+                ModalBottomSheet(
+                    onDismissRequest ={
+                        postIntent(GameContract.Intent.OnGroupClick(visibility = false))
+                    },
+                    containerColor = Color(0xFF2E3740),
+                    sheetState = sheetState,
+                    shape = RoundedCornerShape(BaseTheme.dimens.dp08)
+                ) {
+                    LobbyBottomSheetContent(playersList = state.players, maxPlayers = state.maxPlayersCount)
+                }
+            }
+            if(state.isExitBottomSheetVisible){
+                ModalBottomSheet(
+                    onDismissRequest ={
+                        postIntent(GameContract.Intent.OnBackClick(visibility = false))
+                    },
+                    containerColor = Color(0xFF2E3740),
+                    sheetState = sheetState,
+                    shape = RoundedCornerShape(BaseTheme.dimens.dp08)
+                ) {
+                    ExitGameBottomSheetContent(
+                        postIntent = postIntent,
+                        onStayClick = {GameContract.Intent.OnBackClick(visibility = false)},
+                            onExitClick = {
+                                postIntent(GameContract.Intent.OnExitClick)
+                            }
+                    )
+                }
+            }
         }
 
     }
+        }
 
-}
+
+
+

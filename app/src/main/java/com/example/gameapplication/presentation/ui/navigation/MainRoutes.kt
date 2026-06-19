@@ -44,16 +44,21 @@ fun MainRoutes(
             }
            entry<AppRoutes.DashBoard.Home> {
                HomeView(
-                   navigateGame = { roomId,userId ->
-                       backStack.add(AppRoutes.DashBoard.Game(userId,roomId))
+                   navigateGame = { roomId,language,difficulty,currentPlayersCount, maxPlayersCount  ->
+                       backStack.add(AppRoutes.DashBoard.Game(roomId,language,difficulty, currentPlayersCount,maxPlayersCount))
                                   },
                    navigateHistory = {backStack.add(AppRoutes.DashBoard.History)},
                    navigateCreateRoom = {backStack.add(AppRoutes.DashBoard.CreateRoom)}
                )
            }
-            entry<AppRoutes.DashBoard.Game> {
+            entry<AppRoutes.DashBoard.Game> { args ->
                 GameView(
-                    onBack = {backStack.removeLastOrNull()}
+                    onBack = {backStack.removeLastOrNull()},
+                    roomId = args.roomId,
+                    difficulty = args.difficulty,
+                    language = args.language,
+                    currentPlayersCount = args.currentPlayersCount,
+                    maxPlayersCount = args.maxPlayersCount
                 )
             }
             entry<AppRoutes.DashBoard.CreateRoom> {

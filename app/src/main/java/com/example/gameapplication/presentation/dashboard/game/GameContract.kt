@@ -1,14 +1,21 @@
 package com.example.gameapplication.presentation.dashboard.game
 
 import com.example.gameapplication.domain.uimodel.GameDetailUiModel
+import com.example.gameapplication.domain.uimodel.PlayerUiModel
+import com.example.gameapplication.domain.uimodel.SocketPlayerUiModel
+import com.example.gameapplication.presentation.core.Strings
 import com.example.gameapplication.presentation.dashboard.game.util.KeyboardKey
+import com.example.gameapplication.presentation.dashboard.game.util.KeyboardProvider
 
 object GameContract {
-
     sealed interface Intent {
         data class KeyClick(val key : String) : Intent
-       // data class GetGameId ( val gameId : String) : Intent
-
+        data class LoadInitialState ( val roomId : String, val difficulty : String, val language : String, val currentPlayersCount : Int, val maxPlayersCount : Int) : Intent
+        data class BtnClick(val roomId : String, val userId : String, val difficulty : String, val language : String)
+        data class OnReadyUpdateClick(val readyStatus : Boolean) : Intent
+        object OnExitClick : Intent
+        data class OnBackClick(val visibility : Boolean ) : Intent
+        data class OnGroupClick(val visibility : Boolean) : Intent
     }
 
     sealed interface Effect {
@@ -16,10 +23,23 @@ object GameContract {
     }
 
     data class State (
-           val isLoading : Boolean = false,
-           val keyList : List<List<KeyboardKey>> = emptyList(),
-           val gameDetail : GameDetailUiModel = GameDetailUiModel.empty()
-            )
+        val isLoading : Boolean = false,
+        val keyList : List<List<KeyboardKey>> = KeyboardProvider.getInitialDefaultKeyBoard("az"),
+        val difficulty : String = "",
+        val language : String = "",
+        val maxPlayersCount : Int = 0,
+        val currentPlayersCount : Int = 0,
+        val userId : String = "",
+        val userName : String = "",
+        val roomId : String = "",
+        val isUserReady: Boolean = false,
+        val players: List<SocketPlayerUiModel> = emptyList(),
+        val statusMessage: Int = Strings.players_not_ready,
+        val isGameStarted : Boolean = false,
+        val isGuessWordTime : Boolean = false,
+        val isLobbyBottomSheetVisible : Boolean = false,
+        val isExitBottomSheetVisible : Boolean = false
 
+        )
 
 }

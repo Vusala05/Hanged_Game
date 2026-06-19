@@ -1,6 +1,7 @@
 package com.example.gameapplication.data.repository
 
 import com.example.gameapplication.data.core.ContentState
+import com.example.gameapplication.data.model.SocketEventResponse
 import com.example.gameapplication.data.model.roomModels.RoomUpdateResponse
 import com.example.gameapplication.data.model.roomModels.RoomsModel
 import com.example.gameapplication.domain.uimodel.RoomsUiModel
@@ -12,5 +13,5 @@ interface HomeRepository {
 
     suspend fun joinRoomEvent(roomId : String, userId : String, userName : String, difficulty : String, language : String)
 
-    fun roomUpdateEvent () : Flow<RoomUpdateResponse>
+    fun roomUpdateEvent () : Flow<SocketEventResponse.RoomUpdateResponse>
 }

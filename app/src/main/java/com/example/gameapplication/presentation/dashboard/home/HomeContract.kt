@@ -9,14 +9,15 @@ object HomeContract {
     sealed interface Intent {
         data class OnFilterStatusChange(val status: RoomStatus) : Intent
         object OnLogoutClick : Intent
-
         data class OnClickRoom (val roomsUiModel: RoomsUiModel) : Intent
+        data class OnClickInfo(val visibility : Boolean) : Intent
+
         }
 
     sealed interface Effect {
 
         data class ShowError(val message: String) : Effect
-        data object NavigateGame : Effect
+        data class NavigateGame(val roomId : String, val language : String, val difficulty : String, val currentPlayersCount : Int, val playersMaxCount : Int  ) : Effect
 
     }
 
@@ -27,7 +28,12 @@ object HomeContract {
         val selectedFilter: RoomStatus = RoomStatus.WAITING,
         val currentUserName : String = "Unknown User",
         val currentUserId : String = "",
-        val pendingRoomId  : String? = null
+        val pendingRoomId  : String? = null,
+        val language : String = "",
+        val difficulty : String = "",
+        val playerCount : Int = 0,
+        val maxPlayerCount : Int = 0,
+        val isBottomSheetVisible : Boolean = false
     )
 
 

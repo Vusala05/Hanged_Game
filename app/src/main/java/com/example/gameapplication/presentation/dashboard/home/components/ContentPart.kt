@@ -1,5 +1,6 @@
 package com.example.gameapplication.presentation.dashboard.home.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -63,7 +64,10 @@ fun ContentPart(
             Icon(
                 painter = painterResource(Drawables.detail),
                 contentDescription = null,
-                modifier = Modifier.size(BaseTheme.dimens.contentIconSize),
+                modifier = Modifier.size(BaseTheme.dimens.contentIconSize)
+                    .clickable{
+                        postIntent(HomeContract.Intent.OnClickInfo(visibility = true))
+                    },
                 tint = Color.Unspecified
             )
 

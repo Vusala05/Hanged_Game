@@ -29,10 +29,22 @@
     <string name="hard_info">Complex words, less time</string>
     <string name="enter_room_name">Enter room name</string>
     <string name="set_player_rule">Click on a slot to set maximum players (minimum 2 required)</string>
-
-
-
+   <string name="players_not_ready">Players are not ready…</string>
+    <string name="cancel">Cancel</string>
+    <string name="ready">Ready</string>
+    <string name="waiting">Waiting…</string>
+    <string name="waiting_T">Waiting</string>
+    <string name="playing_T">Playing</string>
+    <string name="full_T">Full</string>
+    <string name="want_exist">Are you sure you want to leave?</string>
+    <string name="exist_info">Leaving will eliminate you from this game. Do you still want to exit?</string>
+    <string name="stay">Stay</string>
+    <string name="exit_game">Exit Game</string>
+    <string name="room_status_guide">Room Status Guide</string>
     <string name="empty_field_text">The gallows are ready, but there is no room</string>
+    <string name="waiting_status">Room is waiting for players to join</string>
+    <string name="playing_status">Game is currently in progress</string>
+    <string name="full_status">Room has reached maximum capacity</string>
 
 
 

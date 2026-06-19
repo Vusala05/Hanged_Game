@@ -1,5 +1,6 @@
 package com.example.gameapplication.data.mappers
 
+import com.example.gameapplication.data.model.SocketEventResponse
 import com.example.gameapplication.data.model.gameDetailModels.GameDetailModel
 import com.example.gameapplication.data.model.gameDetailModels.GameDetailWinner
 import com.example.gameapplication.data.model.gameDetailModels.Player
@@ -9,6 +10,7 @@ import com.example.gameapplication.domain.uimodel.GameDetailUiModel
 import com.example.gameapplication.domain.uimodel.GameDetailWinnerUiModel
 import com.example.gameapplication.domain.uimodel.PlayerUiModel
 import com.example.gameapplication.domain.uimodel.RoomsUiModel
+import com.example.gameapplication.domain.uimodel.SocketPlayerUiModel
 import kotlin.String
 
 fun RoomsModel.toUiModel(): RoomsUiModel = RoomsUiModel(
@@ -60,4 +62,10 @@ fun GameDetailWinner.toUiModel() : GameDetailWinnerUiModel = GameDetailWinnerUiM
     eliminated = this.eliminated ?: false,
     socketId = this.socketId.orEmpty(),
     ready =  this.ready ?: false
+)
+
+fun SocketEventResponse.GamePlayerJoined.toUiModel() : SocketPlayerUiModel = SocketPlayerUiModel(
+    userId = this.userId.orEmpty(),
+    userName = this.username.orEmpty(),
+    isReady = false
 )

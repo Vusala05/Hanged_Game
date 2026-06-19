@@ -2,7 +2,7 @@ package com.example.gameapplication.data.core.constants
 
 object ApiConstants {
 
-    const val SOCKET_URL = "http://172.20.11.134:6000"
+    const val SOCKET_URL = "http://172.20.11.134:3000"
     const val BASE_URL = "http://172.20.11.134:4000"
 
     const val GAMES = "/games"

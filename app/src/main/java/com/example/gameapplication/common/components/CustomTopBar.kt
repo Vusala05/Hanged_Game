@@ -38,13 +38,13 @@ fun CustomTopBar(
         }
 
         Column(
-            modifier = Modifier.weight(3f),
+            modifier = Modifier.weight(2f),
             horizontalAlignment = Alignment.Start
         ) {
             titleSection()
         }
 
-        Box(modifier = Modifier.weight(1.5f), contentAlignment = Alignment.CenterEnd) {
+        Box(modifier = Modifier.weight(3f), contentAlignment = Alignment.CenterEnd) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp04),
                 verticalAlignment = Alignment.CenterVertically

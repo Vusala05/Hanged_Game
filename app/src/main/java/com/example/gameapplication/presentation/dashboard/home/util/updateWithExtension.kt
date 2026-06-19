@@ -1,11 +1,11 @@
 package com.example.gameapplication.presentation.dashboard.home.util
 
 import android.annotation.SuppressLint
-import com.example.gameapplication.data.model.roomModels.RoomUpdateResponse
+import com.example.gameapplication.data.model.SocketEventResponse
 import com.example.gameapplication.domain.uimodel.RoomsUiModel
 
 @SuppressLint("SuspiciousIndentation")
-fun RoomsUiModel.updateWith(roomUpdateResponse: RoomUpdateResponse) : RoomsUiModel{
+fun RoomsUiModel.updateWith(roomUpdateResponse: SocketEventResponse.RoomUpdateResponse) : RoomsUiModel{
     if(this.roomId != roomUpdateResponse.roomId) return this
 
         val updatedPlayerCount =

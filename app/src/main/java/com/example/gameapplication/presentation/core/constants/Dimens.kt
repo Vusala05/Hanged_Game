@@ -10,9 +10,13 @@ object Dimens {
 
     val buttonRadius = 15.dp
     val cardRadius = 10.dp
+    val questionSignWidth = 11.dp
+    val questionSignHeight = 17.dp
 
     val segmentLabelRadius  = 50.dp
     val backgroundIconHeight = 643.dp
+    val linearProgressIndicatorHeight = 3.dp
+    val linearProgressIndicatorWidth = 250.dp
 
     val homeCardHeight  = 153.dp
 
@@ -23,12 +27,19 @@ object Dimens {
     val cardTextWidth = 297.dp
 
     val createButtonHeight = 25.dp
+    val exitBtnHeight = 45.dp
     val createButtonWidth = 119.dp
     val personIconHeight = 17.47.dp
     val personIconWidth = 17.64.dp
 
     val keyBtnHeight = 41.dp
     val keyBtnWidth = 34.dp
+
+    val gameContainerHeight = 214.dp
+    val gameContainerWidth = 329.dp
+
+    val gameBottomSheetWidth = 290.dp
+    val gameBottomSheetHeight = 129.dp
 
     val roomFieldHeight = 67.dp
     val roomFieldWidth = 355.dp
@@ -56,6 +67,9 @@ object Dimens {
     val playerIconWidth = 58.dp
     val createIconWidth = 119.dp
     val createIconHeight = 25.dp
+    val gameContainerIconHeight = 188.dp
+    val gameContainerIconWidth = 200.dp
+
 
     val userStateWidth = 246.dp
     val userStateHeight = 31.dp
@@ -108,6 +122,8 @@ object Dimens {
     val dp17 = 34.dp
     val dp18 = 36.dp
     val dp20 = 40.dp
+    val dp21 = 42.dp
+
     val dp25 = 50.dp
     val dp32 = 64.dp
     val dp37 = 74.dp

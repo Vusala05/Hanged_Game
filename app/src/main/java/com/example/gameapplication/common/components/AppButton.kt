@@ -28,7 +28,7 @@ fun AppButton(
     borderColor: Color,
     enabled  : Boolean = false,
     buttonContainerColor: Color,
-    buttonDisableContainerColor : Color
+    buttonDisableContainerColor : Color?
 ) {
 
     Button(
@@ -37,7 +37,7 @@ fun AppButton(
         border = BorderStroke(width = BaseTheme.dimens.dpHalf, color = borderColor),
         colors = ButtonDefaults.buttonColors(
             containerColor = buttonContainerColor,
-            disabledContainerColor = buttonDisableContainerColor ),
+            disabledContainerColor = buttonDisableContainerColor ?: buttonContainerColor ),
         onClick = action,
         enabled = enabled
     ) {

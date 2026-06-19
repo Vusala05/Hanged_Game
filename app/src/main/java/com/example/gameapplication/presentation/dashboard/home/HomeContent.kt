@@ -13,9 +13,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -33,18 +37,21 @@ import com.example.gameapplication.presentation.core.Drawables
 import com.example.gameapplication.presentation.core.Strings
 import com.example.gameapplication.presentation.dashboard.home.components.ContentPart
 import com.example.gameapplication.presentation.dashboard.home.components.HeaderCardView
+import com.example.gameapplication.presentation.dashboard.home.components.modalBottomSheet.HomeBottomSheetContent
 import com.example.gameapplication.presentation.ui.theme.LocalColors
 import kotlinx.coroutines.flow.SharedFlow
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeContent(
  onNavigateRoomCreate : () -> Unit,
  postIntent: (HomeContract.Intent) -> Unit,
  effect: SharedFlow<HomeContract.Effect>,
  state: HomeContract.State,
- navigateGame : () -> Unit,
+ navigateGame : (String, String, String, Int, Int) -> Unit,
  navigationHistory : () -> Unit
 ){
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val colors = LocalColors.current
     val context = LocalContext.current
     LaunchedEffect(effect) {
@@ -55,7 +62,7 @@ fun HomeContent(
 
                 }
                 is HomeContract.Effect.NavigateGame -> {
-                    navigateGame()
+                    navigateGame(it.roomId,it.difficulty,it.language,it.currentPlayersCount, it.playersMaxCount)
                 }
             }
         }
@@ -159,6 +166,19 @@ fun HomeContent(
                     },
                     postIntent = postIntent
                 )
+            }
+
+            if(state.isBottomSheetVisible){
+                ModalBottomSheet(
+                    onDismissRequest ={
+                        postIntent(HomeContract.Intent.OnClickInfo(visibility = false))
+                    },
+                    containerColor = Color(0xFF2E3740),
+                    sheetState = sheetState,
+                    shape = RoundedCornerShape(BaseTheme.dimens.dp08)
+                ) {
+                    HomeBottomSheetContent()
+                }
             }
 
         }
