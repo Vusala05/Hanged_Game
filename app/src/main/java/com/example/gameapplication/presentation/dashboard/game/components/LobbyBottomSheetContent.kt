@@ -20,16 +20,19 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import com.example.gameapplication.domain.uimodel.SocketPlayerUiModel
 import com.example.gameapplication.presentation.core.BaseTheme
+import com.example.gameapplication.presentation.dashboard.game.GameContract
 import com.example.gameapplication.presentation.ui.theme.LocalColors
 
 
 @Composable
 fun LobbyBottomSheetContent(
     modifier: Modifier = Modifier,
+    state : GameContract.State,
     playersList: List<SocketPlayerUiModel>,
     maxPlayers: Int,
 ) {
     val colors = LocalColors.current
+   // val playersList = if(state.isGameStarted) state.playingPlayers else state.players
 
     Column(
         modifier = modifier

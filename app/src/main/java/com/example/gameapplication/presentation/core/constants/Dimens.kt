@@ -28,6 +28,8 @@ object Dimens {
 
     val createButtonHeight = 25.dp
     val exitBtnHeight = 45.dp
+    val exitBtnWidth = 152.dp
+
     val createButtonWidth = 119.dp
     val personIconHeight = 17.47.dp
     val personIconWidth = 17.64.dp

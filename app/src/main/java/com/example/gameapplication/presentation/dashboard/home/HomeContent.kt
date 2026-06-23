@@ -48,7 +48,7 @@ fun HomeContent(
  postIntent: (HomeContract.Intent) -> Unit,
  effect: SharedFlow<HomeContract.Effect>,
  state: HomeContract.State,
- navigateGame : (String, String, String, Int, Int) -> Unit,
+ navigateGame : (String,String, String, String, Int, Int) -> Unit,
  navigationHistory : () -> Unit
 ){
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -62,7 +62,7 @@ fun HomeContent(
 
                 }
                 is HomeContract.Effect.NavigateGame -> {
-                    navigateGame(it.roomId,it.difficulty,it.language,it.currentPlayersCount, it.playersMaxCount)
+                    navigateGame(it.roomId,it.userId,it.difficulty,it.language,it.currentPlayersCount, it.playersMaxCount)
                 }
             }
         }

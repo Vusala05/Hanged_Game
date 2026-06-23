@@ -23,10 +23,19 @@ sealed interface SocketEventResponse {
         val userId: String?
     ) : SocketEventResponse
 
-    /*data class GameStartedResponse(
+    data class GameStartedResponse(
         val wordLength: Int?,
-        val players : Players
-    ) : SocketEventResponse*/
+        val players : List<Players>
+    ) : SocketEventResponse
+    data class Players(
+    val id: String,
+    val socketId: String,
+    val name: String,
+    val ready: Boolean,
+    val eliminated: Boolean,
+    val score: Int
+    )
+
 
     data class TurnResponse(
         val userId: String?,
@@ -34,6 +43,11 @@ sealed interface SocketEventResponse {
     ) : SocketEventResponse
 
     data class GameUpdateResponse(
+        val guessedBy: String,
+        val guessedLetter: String,
+        val correct: Boolean,
+        val wrongGuesses: Int?,
+        val playerScore: Int?,
         val discovered: List<String>?
     ) : SocketEventResponse
 

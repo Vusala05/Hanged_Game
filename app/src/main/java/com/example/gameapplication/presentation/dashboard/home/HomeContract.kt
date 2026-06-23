@@ -17,7 +17,7 @@ object HomeContract {
     sealed interface Effect {
 
         data class ShowError(val message: String) : Effect
-        data class NavigateGame(val roomId : String, val language : String, val difficulty : String, val currentPlayersCount : Int, val playersMaxCount : Int  ) : Effect
+        data class NavigateGame(val roomId : String, val userId : String, val language : String, val difficulty : String, val currentPlayersCount : Int, val playersMaxCount : Int  ) : Effect
 
     }
 

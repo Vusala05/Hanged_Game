@@ -11,6 +11,7 @@ fun GameView(
     onBack : () -> Unit,
     viewModel: GameViewModel = hiltViewModel(),
     roomId : String,
+    userId : String,
     difficulty : String,
     language : String,
     currentPlayersCount : Int,
@@ -18,7 +19,7 @@ fun GameView(
     ){
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) {
-        viewModel.onIntent(GameContract.Intent.LoadInitialState(roomId = roomId, language = language,
+        viewModel.onIntent(GameContract.Intent.LoadInitialState(roomId = roomId, userId = userId, language = language,
             difficulty = difficulty, currentPlayersCount = currentPlayersCount, maxPlayersCount = maxPlayersCount))
     }
       GameContent(

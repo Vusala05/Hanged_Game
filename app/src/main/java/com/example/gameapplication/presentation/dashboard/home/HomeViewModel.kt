@@ -119,6 +119,7 @@ class HomeViewModel @Inject constructor(
                      updatedRoomModel.action == "join"){
                      _effect.emit(HomeContract.Effect.NavigateGame(
                          roomId = _state.value.pendingRoomId!!,
+                         userId = _state.value.currentUserId,
                          language = _state.value.language,
                          difficulty = _state.value.difficulty,
                          currentPlayersCount = updatedRoom?.playerCount ?: 0,

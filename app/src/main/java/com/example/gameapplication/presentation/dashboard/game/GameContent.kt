@@ -34,12 +34,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.example.gameapplication.common.components.AppButton
 import com.example.gameapplication.common.components.CustomTopBar
-import com.example.gameapplication.data.model.gameDetailModels.Game
 import com.example.gameapplication.presentation.core.BaseTheme
 import com.example.gameapplication.presentation.core.Drawables
 import com.example.gameapplication.presentation.core.Strings
 import com.example.gameapplication.presentation.dashboard.game.components.ExitGameBottomSheetContent
 import com.example.gameapplication.presentation.dashboard.game.components.KeyboardSection
+import com.example.gameapplication.presentation.dashboard.game.components.LetterSpaceSection
 import com.example.gameapplication.presentation.dashboard.game.components.LobbyBottomSheetContent
 import com.example.gameapplication.presentation.dashboard.game.components.TimerProgressBar
 import com.example.gameapplication.presentation.ui.theme.LocalColors
@@ -55,12 +55,17 @@ fun GameContent(
 ){
     val colors = LocalColors.current
     val context = LocalContext.current
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val lobbySheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val exitSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
+
     LaunchedEffect(effect) {
         effect.collect {
             when(it){
-                is GameContract.Effect.ShowError ->{
+                is GameContract.Effect.ShowError -> {
                     Toast.makeText(context,it.message, Toast.LENGTH_SHORT).show()
+                }
+                is GameContract.Effect.NavigateBack -> {
+                    onNavigateBack()
                 }
             }
         }
@@ -76,7 +81,7 @@ fun GameContent(
                         modifier = Modifier
                             .size(BaseTheme.dimens.iconSize)
                             .clickable{
-                                postIntent(GameContract.Intent.OnBackClick(visibility = true))
+                                postIntent(GameContract.Intent.OnBackClickBottomSheet(visibility = true))
                             },
                         tint = Color.Unspecified
                     )
@@ -160,12 +165,17 @@ fun GameContent(
             Box(
                 modifier = Modifier
                     .wrapContentWidth()
-                    .background(Color(0xFFADAFAF), RoundedCornerShape(BaseTheme.dimens.dp03))
+                    .background(color = if(state.isMyTurn) colors.secondaryColor else Color(0xFFADAFAF), RoundedCornerShape(BaseTheme.dimens.dp03))
                    .padding(horizontal = BaseTheme.dimens.dp09, vertical = BaseTheme.dimens.dp02),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = stringResource(state.statusMessage),
+                    text =
+                        if(!state.isGameStarted) {
+                            stringResource(state.statusMessage)
+                        } else{
+                            "${state.currentTurnName} turn"
+                        },
                     color = colors.onSecondaryColor,
                     style = BaseTheme.textStyle.t12Bold
                 )
@@ -195,20 +205,7 @@ fun GameContent(
 
             Spacer(modifier = Modifier.height(BaseTheme.dimens.dp35))
 
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = BaseTheme.dimens.dp21),
-                horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp08)
-            ) {
-                repeat(7) {
-                    Box(
-                        modifier = Modifier
-                            //.padding(horizontal = BaseTheme)
-                            .width(BaseTheme.dimens.dp14)
-                            .height(BaseTheme.dimens.dpHalf)
-                            .background(colors.onBackgroundText)
-                    )
-                }
-            }
+            LetterSpaceSection(state)
 
             Spacer(modifier = Modifier.weight(1f))
 
@@ -218,9 +215,9 @@ fun GameContent(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 val buttonColor =
-                    if (state.isUserReady) Color(0xFFA00100) else Color(0xFFC40001).copy(alpha = 0.5f)
+                    if (state.isUserReady) Color(0xFFA00100).copy(alpha = 0.5f) else Color(0xFFC40001)
                 val buttonText = if (state.isUserReady) stringResource(Strings.cancel) else stringResource(Strings.ready)
-                val buttonTextColor = if (state.isUserReady) colors.onSecondaryColor else colors.onSecondaryColor.copy(alpha = 0.5f)
+                val buttonTextColor = if (state.isUserReady) colors.onSecondaryColor.copy(alpha = 0.5f) else colors.onSecondaryColor
 
                 AppButton(
                     modifier = Modifier.weight(1f).height(BaseTheme.dimens.dp21),
@@ -257,7 +254,9 @@ fun GameContent(
 
             KeyboardSection (
                 state = state,
-                onKeyClick = {})
+                onKeyClick = { keyBoardKey ->
+                    postIntent(GameContract.Intent.KeyClick(keyBoardKey = keyBoardKey))
+                })
             Spacer(modifier = Modifier.height(BaseTheme.dimens.dp04))
 
             if(state.isLobbyBottomSheetVisible){
@@ -266,27 +265,27 @@ fun GameContent(
                         postIntent(GameContract.Intent.OnGroupClick(visibility = false))
                     },
                     containerColor = Color(0xFF2E3740),
-                    sheetState = sheetState,
+                    sheetState = lobbySheetState,
                     shape = RoundedCornerShape(BaseTheme.dimens.dp08)
                 ) {
-                    LobbyBottomSheetContent(playersList = state.players, maxPlayers = state.maxPlayersCount)
+                    LobbyBottomSheetContent(playersList = state.players, state = state,maxPlayers = state.maxPlayersCount)
                 }
             }
             if(state.isExitBottomSheetVisible){
                 ModalBottomSheet(
                     onDismissRequest ={
-                        postIntent(GameContract.Intent.OnBackClick(visibility = false))
+                        postIntent(GameContract.Intent.OnBackClickBottomSheet(visibility = false))
                     },
                     containerColor = Color(0xFF2E3740),
-                    sheetState = sheetState,
+                    sheetState = exitSheetState,
                     shape = RoundedCornerShape(BaseTheme.dimens.dp08)
                 ) {
                     ExitGameBottomSheetContent(
                         postIntent = postIntent,
-                        onStayClick = {GameContract.Intent.OnBackClick(visibility = false)},
-                            onExitClick = {
-                                postIntent(GameContract.Intent.OnExitClick)
-                            }
+                        onStayClick = {
+                            postIntent(GameContract.Intent.OnBackClickBottomSheet(visibility = false))
+                        },
+
                     )
                 }
             }

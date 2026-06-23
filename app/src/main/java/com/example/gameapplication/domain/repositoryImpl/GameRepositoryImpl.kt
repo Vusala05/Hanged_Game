@@ -15,20 +15,7 @@ class GameRepositoryImpl @Inject constructor(
     val apiService: ApiService,
     val socketService: SocketService
 ) : GameRepository {
-    /*
-    override suspend fun getGameDetail(gameId: String): ContentState<GameDetailUiModel> {
-        return try {
-            val res = apiService.getGameDetail(gameId)
-            val result = res.data?.game
-            if (result == null) {
-                ContentState.Error(AppErrors.emptyGameDetail)
-            } else {
-                ContentState.Success(data = result.toUiModel())
-            }
-        } catch (e: Exception) {
-            ContentState.Error(e.message ?: AppErrors.unknownError)
 
-        }*/
     override fun playerJoinedEvent(): Flow<SocketPlayerUiModel> {
         Log.e("PLAYER_EVENT", "Repository called")
         Log.e(
@@ -62,12 +49,44 @@ class GameRepositoryImpl @Inject constructor(
         socketService.leaveRoomEvent(roomId, userId)
     }
 
+    override suspend fun guessLetterEvent(
+        roomId: String,
+        userId: String,
+        letter: String
+    ) {
+        socketService.guessLetterEvent(roomId,userId,letter)
+    }
+
+    override suspend fun guessWordEvent(
+        roomId: String,
+        userId: String,
+        guess: String
+    ) {
+        socketService.guessWordEvent(roomId,userId,guess)
+    }
+
     override  fun observePlayerLeft(): Flow<SocketEventResponse.PlayerLeftResponse> {
-        return socketService.observePlayerLeft()
+        return socketService.playerLeftFlow
     }
 
     override fun observeTurn(): Flow<SocketEventResponse.TurnResponse> {
-        return socketService.observeTurn()
+        return socketService.turnFlow
+    }
+
+    override fun observeGameStarted(): Flow<SocketEventResponse.GameStartedResponse> {
+        return socketService.gameStartFlow
+    }
+
+    override fun observeGameUpdate(): Flow<SocketEventResponse.GameUpdateResponse> {
+        return socketService.gameUpdateFlow
+    }
+
+    override fun observeGameSettingsUpdate(): Flow<SocketEventResponse.GameSettingsUpdateResponse> {
+        return socketService.gameSettingsUpdateFlow
+     }
+
+    override fun observePlayerEliminated(): Flow<SocketEventResponse.PlayerEliminatedResponse> {
+        return socketService.playerEliminatedFlow
     }
 
 

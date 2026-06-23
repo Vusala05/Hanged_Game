@@ -14,8 +14,16 @@ interface GameRepository {
     suspend fun readyEvent (roomId : String, userId : String, difficulty : String, language : String )
     suspend fun unReadyEvent(roomId : String, userId : String)
     suspend fun leaveRoomEvent(roomId: String, userId: String)
+    suspend fun guessLetterEvent(roomId : String, userId : String, letter : String)
+    suspend fun guessWordEvent(roomId : String, userId : String, guess : String)
+
     fun observePlayerLeft() : Flow<SocketEventResponse.PlayerLeftResponse>
 
     fun observeTurn() : Flow<SocketEventResponse.TurnResponse>
+    fun observeGameStarted() : Flow<SocketEventResponse.GameStartedResponse>
+    fun observeGameUpdate() : Flow<SocketEventResponse.GameUpdateResponse>
+    fun observeGameSettingsUpdate() : Flow<SocketEventResponse.GameSettingsUpdateResponse>
+    fun observePlayerEliminated() : Flow<SocketEventResponse.PlayerEliminatedResponse>
+
 
 }

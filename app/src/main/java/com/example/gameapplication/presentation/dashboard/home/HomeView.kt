@@ -7,7 +7,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun HomeView(
-    navigateGame : (String, String, String, Int, Int)-> Unit,
+    navigateGame : (String, String, String, String, Int, Int)-> Unit,
     navigateCreateRoom : () -> Unit,
     navigateHistory : () -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
@@ -17,8 +17,8 @@ HomeContent(
     postIntent = viewModel::onIntent,
     effect = viewModel.effect,
     state = state,
-    navigateGame = { roomId,difficulty,language,currentPlayersCount, maxPlayersCount ->
-        navigateGame(roomId,difficulty,language,currentPlayersCount, maxPlayersCount)},
+    navigateGame = { roomId,userId, difficulty,language,currentPlayersCount, maxPlayersCount ->
+        navigateGame(roomId,userId,difficulty,language,currentPlayersCount, maxPlayersCount)},
     onNavigateRoomCreate = {navigateCreateRoom()},
     navigationHistory = {navigateHistory()}
 )

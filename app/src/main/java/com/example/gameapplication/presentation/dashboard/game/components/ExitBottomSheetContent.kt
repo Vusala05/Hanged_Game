@@ -1,5 +1,6 @@
 package com.example.gameapplication.presentation.dashboard.game.components
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,19 +39,13 @@ fun ExitGameBottomSheetContent(
     modifier: Modifier = Modifier,
     postIntent : (GameContract.Intent) -> Unit,
     onStayClick: () -> Unit,
-    onExitClick: () -> Unit,
 ) {
     val colors = LocalColors.current
     Column(
         modifier = modifier
-            .fillMaxSize()
-            /*.width(350.dp)
-            .height(227.dp)
-            .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-            .background(Color(0xFF1E222B)) // */
+            .fillMaxWidth()
             .padding(horizontal = BaseTheme.dimens.dp10, vertical = BaseTheme.dimens.dp09),
         horizontalAlignment = Alignment.CenterHorizontally,
-        //verticalArrangement = Arrangement.SpaceBetween
     ) {
 
         Text(
@@ -73,28 +68,35 @@ fun ExitGameBottomSheetContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = BaseTheme.dimens.dp07),
-            horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp06)
+            horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp06, alignment = Alignment.CenterHorizontally)
         ) {
 
             AppButton(
-                modifier = Modifier.height(BaseTheme.dimens.exitBtnHeight),
-                action = {},
+                modifier = Modifier.height(BaseTheme.dimens.exitBtnHeight).width(BaseTheme.dimens.exitBtnWidth),
+                action = {
+                    onStayClick()
+                    Log.e("CLICK", "Stay kliklenir" )
+
+                },
+                enabled = true,
                 text = stringResource(Strings.stay),
                 textColor = colors.onSecondaryColor,
                 borderColor = colors.onBackgroundText,
-                buttonContainerColor = Color.Unspecified,
-                buttonDisableContainerColor = Color.Unspecified
+                buttonContainerColor = Color.Transparent,
+                buttonDisableContainerColor = Color.Transparent
             )
             AppButton(
-                modifier = Modifier.height(BaseTheme.dimens.exitBtnHeight),
+                modifier = Modifier.height(BaseTheme.dimens.exitBtnHeight).width(BaseTheme.dimens.exitBtnWidth),
                 action = {
                     postIntent(GameContract.Intent.OnExitClick)
+                    Log.e("CLICK", "Exit kliklenir" )
                 },
-                text = stringResource(Strings.stay),
+                enabled = true,
+                text = stringResource(Strings.exit_game),
                 textColor = colors.onSecondaryColor,
-                borderColor = colors.onBackgroundText,
-                buttonContainerColor = Color.Unspecified,
-                buttonDisableContainerColor = Color.Unspecified
+                borderColor = Color.Unspecified,
+                buttonContainerColor = colors.secondaryColor,
+                buttonDisableContainerColor = colors.secondaryColor
             )
 
         }

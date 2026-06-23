@@ -29,7 +29,6 @@ fun KeyboardSection(
     onKeyClick: (KeyboardKey) -> Unit
 ) {
     val colors = LocalColors.current
-
     Column(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp04),
@@ -42,10 +41,11 @@ fun KeyboardSection(
             ) {
 
                 row.forEach { key ->
+                    val btnEnable = state.isMyTurn && state.isGameStarted && !state.guessedKeysList.contains(key.char)
                     val backgroundColor = when (key.keyboardKeyStatus) {
-                        KeyboardKeyStatus.DEFAULT -> colors.defaultKeyColor
-                        KeyboardKeyStatus.CORRECT -> colors.correctKeyColor
-                        KeyboardKeyStatus.WRONG -> colors.wrongKeyColor
+                        KeyboardKeyStatus.DEFAULT -> if(btnEnable) colors.defaultKeyColor else colors.defaultKeyColor.copy(alpha = 0.5f)
+                        KeyboardKeyStatus.CORRECT -> if (btnEnable) colors.correctKeyColor else colors.correctKeyColor.copy(alpha = 0.5f)
+                        KeyboardKeyStatus.WRONG -> if(btnEnable) colors.wrongKeyColor else colors.wrongKeyColor.copy(alpha = 0.5f)
                     }
 
                     Box(
@@ -53,7 +53,7 @@ fun KeyboardSection(
                             .size(BaseTheme.dimens.keyBtnWidth, BaseTheme.dimens.keyBtnHeight)
                             .clip(RoundedCornerShape(BaseTheme.dimens.cardRadius))
                             .background(backgroundColor)
-                            .clickable {
+                            .clickable(enabled = btnEnable) {
                                 onKeyClick(key)
                             },
                         contentAlignment = Alignment.Center

@@ -1,5 +1,6 @@
 package com.example.gameapplication.presentation.dashboard.game
 
+import com.example.gameapplication.data.model.SocketEventResponse
 import com.example.gameapplication.domain.uimodel.GameDetailUiModel
 import com.example.gameapplication.domain.uimodel.PlayerUiModel
 import com.example.gameapplication.domain.uimodel.SocketPlayerUiModel
@@ -9,37 +10,42 @@ import com.example.gameapplication.presentation.dashboard.game.util.KeyboardProv
 
 object GameContract {
     sealed interface Intent {
-        data class KeyClick(val key : String) : Intent
-        data class LoadInitialState ( val roomId : String, val difficulty : String, val language : String, val currentPlayersCount : Int, val maxPlayersCount : Int) : Intent
-        data class BtnClick(val roomId : String, val userId : String, val difficulty : String, val language : String)
+        data class KeyClick(val keyBoardKey : KeyboardKey) : Intent
+        data class LoadInitialState ( val roomId : String, val userId : String,  val difficulty : String, val language : String, val currentPlayersCount : Int, val maxPlayersCount : Int) : Intent
         data class OnReadyUpdateClick(val readyStatus : Boolean) : Intent
         object OnExitClick : Intent
-        data class OnBackClick(val visibility : Boolean ) : Intent
+        data class OnBackClickBottomSheet(val visibility : Boolean ) : Intent
         data class OnGroupClick(val visibility : Boolean) : Intent
     }
 
     sealed interface Effect {
         data class ShowError (val message : String) : Effect
+        data object NavigateBack : Effect
     }
 
     data class State (
         val isLoading : Boolean = false,
         val keyList : List<List<KeyboardKey>> = KeyboardProvider.getInitialDefaultKeyBoard("az"),
+        val guessedKeysList : List<String> = emptyList(),
         val difficulty : String = "",
         val language : String = "",
         val maxPlayersCount : Int = 0,
         val currentPlayersCount : Int = 0,
+        val currentTurnName : String = "",
+        val currentTurnId : String = "",
+        val isMyTurn : Boolean = false,
         val userId : String = "",
         val userName : String = "",
         val roomId : String = "",
         val isUserReady: Boolean = false,
         val players: List<SocketPlayerUiModel> = emptyList(),
+        val wordLength : Int = 0,
+        val playingPlayers : List<SocketEventResponse.Players> = emptyList(),
         val statusMessage: Int = Strings.players_not_ready,
         val isGameStarted : Boolean = false,
         val isGuessWordTime : Boolean = false,
         val isLobbyBottomSheetVisible : Boolean = false,
         val isExitBottomSheetVisible : Boolean = false
-
-        )
+    )
 
 }
