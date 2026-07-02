@@ -45,6 +45,10 @@ object BaseTextStyle {
         fontWeight = FontWeight.W400,
         fontSize = Dimens.sp010
     )
+    val t11 = TextStyle(
+        fontWeight = FontWeight.W500,
+        fontSize = Dimens.sp011
+    )
     val t10Medium = TextStyle(
         fontWeight = FontWeight.W500,
         fontSize = Dimens.sp010
@@ -79,6 +83,7 @@ object BaseTextStyle {
         fontWeight = FontWeight.W500,
         fontSize = Dimens.sp2
     )
+
 
 
 

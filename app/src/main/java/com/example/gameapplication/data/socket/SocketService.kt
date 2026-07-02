@@ -49,6 +49,14 @@ class SocketService @Inject constructor(val socket:Socket) {
     private val _playerEliminatedFlow = MutableSharedFlow<SocketEventResponse.PlayerEliminatedResponse>(replay = 5)
     val playerEliminatedFlow = _playerEliminatedFlow.asSharedFlow()
 
+    //GameOver
+    private val _gameOverFlow = MutableSharedFlow<SocketEventResponse.GameOverResponse>(replay = 5)
+    val gameOverFlow = _gameOverFlow.asSharedFlow()
+
+    //RoomState
+    private val _roomStateFlow = MutableSharedFlow<SocketEventResponse.RoomStateResponse>(replay = 1)
+    val roomStateFlow = _roomStateFlow.asSharedFlow()
+
     private var isConnected = false
 
     fun connect() {
@@ -127,6 +135,46 @@ class SocketService @Inject constructor(val socket:Socket) {
                 )
             }
         }
+        socket.on("roomState") { args ->
+            val json = args[0] as JSONObject
+            val playersArray = json.getJSONArray("players")
+            val players = mutableListOf<SocketEventResponse.Players>()
+
+            for (i in 0 until playersArray.length()) {
+                val player = playersArray.getJSONObject(i)
+                players.add(
+                    SocketEventResponse.Players(
+                        id = player.optString("id").takeIf { it.isNotEmpty() },
+                        socketId = player.optString("socketId").takeIf { it.isNotEmpty() },
+                        name = player.optString("name").takeIf { it.isNotEmpty() },
+                        ready = if (player.has("ready")) player.getBoolean("ready") else null,
+                        eliminated = if (player.has("eliminated")) player.getBoolean("eliminated") else null,
+                        score = if (player.has("score")) player.getInt("score") else null
+                    )
+                )
+            }
+
+            val discoveredLetters = mutableListOf<String>()
+            if (json.has("discovered")) {
+                val discoveredArray = json.getJSONArray("discovered")
+                for (i in 0 until discoveredArray.length()) {
+                    discoveredLetters.add(discoveredArray.getString(i))
+                }
+            }
+
+            CoroutineScope(Dispatchers.IO).launch {
+                _roomStateFlow.emit(
+                    SocketEventResponse.RoomStateResponse(
+                        roomId = json.optString("roomId").takeIf { it.isNotEmpty() },
+                        players = players,
+                        started = if (json.has("started")) json.getBoolean("started") else null,
+                        discovered = discoveredLetters.ifEmpty { null },
+                        wrongGuesses = if (json.has("wrongGuesses")) json.getInt("wrongGuesses") else null,
+                        currentTurn = if (json.has("currentTurn")) json.getBoolean("currentTurn") else null
+                    )
+                )
+            }
+        }
         socket.on("turn") { args ->
             val json = args[0] as JSONObject
 
@@ -144,17 +192,30 @@ class SocketService @Inject constructor(val socket:Socket) {
         socket.on("gameUpdate") { args ->
             val json = args[0] as JSONObject
             Log.e("DISCOVERED",json.toString())
+            val discoveredLetters = mutableListOf<String>()
+            if(json.has("discovered")) {
+                val discoveredArray = json.getJSONArray("discovered")
+                for (i in 0 until discoveredArray.length()) {
+                    val letter = discoveredArray.getString(i)
+                    discoveredLetters.add( letter)
+                }
+            }
+            Log.e("GAME_UPDATE", " Emitden evvel :${json.getString("correct")} ${discoveredLetters}")
+
             CoroutineScope(Dispatchers.IO).launch {
+
                 _gameUpdateFlow.emit(
                     SocketEventResponse.GameUpdateResponse(
                         guessedBy = json.getString("guessedBy"),
                         guessedLetter = json.getString("guessedLetter"),
                         correct = json.getBoolean("correct"),
-                        wrongGuesses = json.getInt("wrongGuesses"),
-                        playerScore = json.getInt("playerScore"),
-                        discovered = null
+                        wrongGuesses = if(json.has("wrongGuesses"))json.getInt("wrongGuesses") else null,
+                        playerScore = if(json.has("playerScore"))json.getInt("playerScore") else null,
+                        discovered = discoveredLetters.ifEmpty { null }
                     )
                 )
+                Log.e("GAME_UPDATE", " Emitden sonra :${json.getString("correct")} ${discoveredLetters}")
+
             }
         }
 
@@ -171,6 +232,8 @@ class SocketService @Inject constructor(val socket:Socket) {
             }
         }
 
+
+
         socket.on("playerEliminated") { args ->
             val json = args[0] as JSONObject
 
@@ -178,6 +241,21 @@ class SocketService @Inject constructor(val socket:Socket) {
                 _playerEliminatedFlow.emit(
                     SocketEventResponse.PlayerEliminatedResponse(
                         userId = json.getString("userId")
+                    )
+                )
+
+            }
+        }
+
+        socket.on("gameOver") { args ->
+            val json = args[0] as JSONObject
+
+            CoroutineScope(Dispatchers.IO).launch {
+                _gameOverFlow.emit(
+                    SocketEventResponse.GameOverResponse(
+                        winner = json.getString("winner"),
+                        word = json.getString("word"),
+                        hasWinner = json.getBoolean("hasWinner")
                     )
                 )
 

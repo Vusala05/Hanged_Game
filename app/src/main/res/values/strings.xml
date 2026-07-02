@@ -5,6 +5,7 @@
     <string name="email">Email</string>
     <string name="password">Password</string>
     <string name="username">Username</string>
+    <string name="your_ranking">Your Ranking</string>
     <string name="or">Or</string>
     <string name="continue_guest">Continue as guest</string>
     <string name="not_account">Don\'t have an account? </string>
@@ -29,7 +30,7 @@
     <string name="hard_info">Complex words, less time</string>
     <string name="enter_room_name">Enter room name</string>
     <string name="set_player_rule">Click on a slot to set maximum players (minimum 2 required)</string>
-   <string name="players_not_ready">Players are not ready…</string>
+    <string name="players_not_ready">Players are not ready…</string>
     <string name="cancel">Cancel</string>
     <string name="ready">Ready</string>
     <string name="waiting">Waiting…</string>
@@ -40,11 +41,37 @@
     <string name="exist_info">Leaving will eliminate you from this game. Do you still want to exit?</string>
     <string name="stay">Stay</string>
     <string name="exit_game">Exit Game</string>
+    <string name="exit">Exit</string>
+    <string name="view_result">View Results</string>
     <string name="room_status_guide">Room Status Guide</string>
     <string name="empty_field_text">The gallows are ready, but there is no room</string>
     <string name="waiting_status">Room is waiting for players to join</string>
     <string name="playing_status">Game is currently in progress</string>
     <string name="full_status">Room has reached maximum capacity</string>
+    <string name="guess_word">Custom word here</string>
+    <string name="congratulation">Congratulations! 🎉</string>
+    <string name="congratulation_context">You guessed the word correctly and won this round!</string>
+    <string name="round_over">Round Over! 🏆</string>
+    <string name="round_over_context">%s guessed the word correctly and won this round.
+</string>
+    <string name="eliminated">You Are Eliminated! ❌</string>
+    <string name="eliminated_context">Your guess was incorrect. You are out of this round.</string>
+    <string name="it_is_draw">It\'s a Draw! 🤝</string>
+    <string name="it_is_draw_context"> No one could guess the word.</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

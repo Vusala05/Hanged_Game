@@ -41,11 +41,11 @@ fun KeyboardSection(
             ) {
 
                 row.forEach { key ->
-                    val btnEnable = state.isMyTurn && state.isGameStarted && !state.guessedKeysList.contains(key.char)
+                    val btnEnable = state.isMyTurn && state.isGameStarted && !state.hasGuessedThisTurn
                     val backgroundColor = when (key.keyboardKeyStatus) {
-                        KeyboardKeyStatus.DEFAULT -> if(btnEnable) colors.defaultKeyColor else colors.defaultKeyColor.copy(alpha = 0.5f)
-                        KeyboardKeyStatus.CORRECT -> if (btnEnable) colors.correctKeyColor else colors.correctKeyColor.copy(alpha = 0.5f)
-                        KeyboardKeyStatus.WRONG -> if(btnEnable) colors.wrongKeyColor else colors.wrongKeyColor.copy(alpha = 0.5f)
+                        KeyboardKeyStatus.DEFAULT -> if(btnEnable) colors.defaultKeyColor else colors.defaultKeyColor.copy(alpha = 0.9f)
+                        KeyboardKeyStatus.CORRECT -> if (btnEnable) colors.correctKeyColor else colors.correctKeyColor.copy(alpha = 0.9f)
+                        KeyboardKeyStatus.WRONG -> if(btnEnable) colors.wrongKeyColor else colors.wrongKeyColor.copy(alpha = 0.9f)
                     }
 
                     Box(

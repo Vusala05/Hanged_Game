@@ -21,10 +21,21 @@ import com.example.gameapplication.presentation.ui.theme.LocalColors
 fun PlayerLobbyItem(
     modifier: Modifier = Modifier,
     userName : String?,
+    eliminated : Boolean,
     currentState : Boolean,
 ) {
     val colors = LocalColors.current
-    Box(modifier = modifier.fillMaxWidth().background(color = Color.Transparent),contentAlignment = Alignment.Center,) {
+    val statusText = when{
+        eliminated -> "Eliminated"
+        currentState -> "Ready"
+        else -> "UnReady"
+    }
+    val statusColor = when {
+        eliminated -> Color(0xFFADAFAE)
+        currentState -> Color(0xFF3EB481)
+        else -> Color(0xFFC40100)
+    }
+        Box(modifier = modifier.fillMaxWidth().background(color = Color.Transparent),contentAlignment = Alignment.Center,) {
         if (userName != null) {
             Row(
             horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp05),
@@ -36,8 +47,6 @@ fun PlayerLobbyItem(
                     style = BaseTheme.textStyle.t12
                 )
 
-                val statusText = if (currentState) "Ready" else "Not Ready"
-                val statusColor = if (currentState) Color(0xFF3EB481) else Color(0xFFC40100)
 
                 Text(
                     text = statusText,

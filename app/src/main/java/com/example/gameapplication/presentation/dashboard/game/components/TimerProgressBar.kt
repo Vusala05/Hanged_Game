@@ -18,13 +18,15 @@ import com.example.gameapplication.presentation.core.BaseTheme
 fun TimerProgressBar(
     totalSeconds: Int,
     isTimerRunning: Boolean,
+    currentTurnId : String,
     onTimeUp: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val progressAnimation = remember { Animatable(1f) }
 
-    LaunchedEffect(isTimerRunning) {
+    LaunchedEffect(currentTurnId) {
         if (isTimerRunning) {
+            progressAnimation.snapTo(1f)
             progressAnimation.animateTo(
                 targetValue = 0f,
                 animationSpec = tween(

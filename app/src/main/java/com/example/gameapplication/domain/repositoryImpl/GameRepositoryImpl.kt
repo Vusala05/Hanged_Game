@@ -9,6 +9,7 @@ import com.example.gameapplication.data.socket.SocketService
 import com.example.gameapplication.domain.uimodel.SocketPlayerUiModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import javax.inject.Inject
 
 class GameRepositoryImpl @Inject constructor(
@@ -73,12 +74,22 @@ class GameRepositoryImpl @Inject constructor(
         return socketService.turnFlow
     }
 
+    override fun observeRoomState(): Flow<SocketEventResponse.RoomStateResponse> {
+        return socketService.roomStateFlow
+    }
+
     override fun observeGameStarted(): Flow<SocketEventResponse.GameStartedResponse> {
         return socketService.gameStartFlow
     }
 
     override fun observeGameUpdate(): Flow<SocketEventResponse.GameUpdateResponse> {
+        Log.e("GAME_UPDATE","repository e daxil olur")
         return socketService.gameUpdateFlow
+            .onEach { response ->
+                Log.e("GAME_UPDATE","repositoryde : ${response.correct}")
+                Log.e("GAME_UPDATE","repositoryde : ${response.discovered}")
+
+            }
     }
 
     override fun observeGameSettingsUpdate(): Flow<SocketEventResponse.GameSettingsUpdateResponse> {
@@ -87,6 +98,10 @@ class GameRepositoryImpl @Inject constructor(
 
     override fun observePlayerEliminated(): Flow<SocketEventResponse.PlayerEliminatedResponse> {
         return socketService.playerEliminatedFlow
+    }
+
+    override fun observeGameOver(): Flow<SocketEventResponse.GameOverResponse> {
+        return socketService.gameOverFlow
     }
 
 

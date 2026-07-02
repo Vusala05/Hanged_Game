@@ -23,7 +23,7 @@ object Dimens {
     val SegmentLabelHeight = 31.dp
 
     val authTextFieldHeight = 48.dp
-
+    val scoreStaticsCardHEight = 116.dp
     val cardTextWidth = 297.dp
 
     val createButtonHeight = 25.dp
@@ -40,6 +40,7 @@ object Dimens {
     val gameContainerHeight = 214.dp
     val gameContainerWidth = 329.dp
 
+    val trophySize = 104.dp
     val gameBottomSheetWidth = 290.dp
     val gameBottomSheetHeight = 129.dp
 
@@ -48,9 +49,14 @@ object Dimens {
 
     val gameBtnHeight = 45.dp
     val gameBtnWidth = 314.dp
-
+    val currentUserLeaderboardItemHeight = 96.dp
+    val LeaderboardItemHeight = 60.dp
     val cardHeight = 153.dp
     val cardWidth = 359.dp
+    val historyCardHeight = 149.dp
+
+    val historyGameCardHeight = 116.dp
+
 
     val roomStatusHeight = 221.dp
     val roomStatusWidth = 350.dp
@@ -102,6 +108,8 @@ object Dimens {
     val sp022 = 22.sp
     val sp018 = 18.sp
     val sp010 = 10.sp
+    val sp011 = 11.sp
+
     val sp014 = 14.sp
     val sp015 = 15.sp
 
@@ -125,8 +133,9 @@ object Dimens {
     val dp18 = 36.dp
     val dp20 = 40.dp
     val dp21 = 42.dp
-
+    val dp22 = 44.dp
     val dp25 = 50.dp
+    val dp28 = 56.dp
     val dp32 = 64.dp
     val dp37 = 74.dp
     val dp35 = 70.dp

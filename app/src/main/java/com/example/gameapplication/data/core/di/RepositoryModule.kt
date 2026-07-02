@@ -1,11 +1,13 @@
 package com.example.gameapplication.data.core.di
 
 import com.example.gameapplication.data.repository.GameRepository
+import com.example.gameapplication.data.repository.HistoryRepository
 import com.example.gameapplication.data.repository.HomeRepository
 import com.example.gameapplication.data.repository.SignInRepository
 import com.example.gameapplication.data.repository.SignUpRepository
 import com.example.gameapplication.data.repository.UserInfoRepository
 import com.example.gameapplication.domain.repositoryImpl.GameRepositoryImpl
+import com.example.gameapplication.domain.repositoryImpl.HistoryRepositoryImpl
 import com.example.gameapplication.domain.repositoryImpl.HomeRepositoryImpl
 import com.example.gameapplication.domain.repositoryImpl.SignInRepositoryImpl
 import com.example.gameapplication.domain.repositoryImpl.SignUpRepositoryImpl
@@ -49,5 +51,11 @@ abstract class RepositoryModule {
     abstract fun bindGameRepository(
         gameRepositoryImpl: GameRepositoryImpl
     ): GameRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindHistoryRepository(
+        historyRepositoryImpl: HistoryRepositoryImpl
+    ): HistoryRepository
 
 }

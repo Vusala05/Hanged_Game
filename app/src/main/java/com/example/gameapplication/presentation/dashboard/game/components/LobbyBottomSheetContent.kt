@@ -77,13 +77,17 @@ fun LobbyBottomSheetContent(
                     val player = playersList[index]
                     PlayerLobbyItem(
                         userName = player.userName,
-                        currentState = player.isReady
+                        currentState = player.isReady,
+                        eliminated = state.isEliminated
                     )
                 } else {
-                    PlayerLobbyItem(
-                        userName = null,
-                        currentState = false
-                    )
+                    if (!state.isGameStarted) {
+                        PlayerLobbyItem(
+                            userName = null,
+                            currentState = false,
+                            eliminated = state.isEliminated
+                        )
+                    }
                 }
             }
         }

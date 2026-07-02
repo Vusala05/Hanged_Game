@@ -1,8 +1,5 @@
 package com.example.gameapplication.domain.uimodel
 
-import com.example.gameapplication.data.model.gameDetailModels.Player
-import kotlinx.serialization.Serializable
-
 data class GameDetailUiModel(
     val id: String,
     val roomId: String,
@@ -12,7 +9,8 @@ data class GameDetailUiModel(
     val word: String,
     val players: List<PlayerUiModel>,
     val winner: GameDetailWinnerUiModel,
-    val createdAt: String?) {
+    val createdAt: String
+) {
 
     companion object {
         fun empty() = GameDetailUiModel(
@@ -31,7 +29,7 @@ data class GameDetailUiModel(
                 socketId = "",
                 ready = false
             ),
-            createdAt = null
+            createdAt = ""
         )
     }
 }

@@ -28,7 +28,7 @@ fun AppButton(
     borderColor: Color,
     enabled  : Boolean = false,
     buttonContainerColor: Color,
-    buttonDisableContainerColor : Color?
+    buttonDisableContainerColor : Color?=null
 ) {
 
     Button(

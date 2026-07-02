@@ -1,5 +1,7 @@
 package com.example.gameapplication.data.model
 
+import com.example.gameapplication.data.model.gameDetailModels.Player
+
 sealed interface SocketEventResponse {
 
     data class RoomUpdateResponse(
@@ -28,12 +30,12 @@ sealed interface SocketEventResponse {
         val players : List<Players>
     ) : SocketEventResponse
     data class Players(
-    val id: String,
-    val socketId: String,
-    val name: String,
-    val ready: Boolean,
-    val eliminated: Boolean,
-    val score: Int
+    val id: String?,
+    val socketId: String?=null,
+    val name: String?,
+    val ready: Boolean?,
+    val eliminated: Boolean?,
+    val score: Int?
     )
 
 
@@ -51,6 +53,14 @@ sealed interface SocketEventResponse {
         val discovered: List<String>?
     ) : SocketEventResponse
 
+    data class RoomStateResponse(
+        val roomId : String?,
+        val players : List<Players>?,
+        val started : Boolean?,
+        val discovered : List<String>?,
+        val wrongGuesses: Int?,
+        val currentTurn : Boolean?
+    )
 
     data class GameSettingsUpdateResponse(
         val canGuessWord: Boolean?
@@ -61,7 +71,7 @@ sealed interface SocketEventResponse {
     ) : SocketEventResponse
 
     data class GameOverResponse(
-        val winner: String?,
+        val winner: String?=null,
         val word: String?,
         val hasWinner: Boolean?
     ) : SocketEventResponse

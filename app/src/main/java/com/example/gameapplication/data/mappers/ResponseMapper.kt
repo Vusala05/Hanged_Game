@@ -1,16 +1,25 @@
 package com.example.gameapplication.data.mappers
 
 import com.example.gameapplication.data.model.SocketEventResponse
+import com.example.gameapplication.data.model.gameDetailModels.Game
 import com.example.gameapplication.data.model.gameDetailModels.GameDetailModel
 import com.example.gameapplication.data.model.gameDetailModels.GameDetailWinner
+import com.example.gameapplication.data.model.gameDetailModels.GamesResponse
 import com.example.gameapplication.data.model.gameDetailModels.Player
 import com.example.gameapplication.data.model.gameDetailModels.Winner
+import com.example.gameapplication.data.model.leaderboardModels.LeaderboardModel
 import com.example.gameapplication.data.model.roomModels.RoomsModel
+import com.example.gameapplication.data.model.userModels.UserModel
+import com.example.gameapplication.data.model.userModels.UserResponse
 import com.example.gameapplication.domain.uimodel.GameDetailUiModel
 import com.example.gameapplication.domain.uimodel.GameDetailWinnerUiModel
+import com.example.gameapplication.domain.uimodel.GamesUiModel
+import com.example.gameapplication.domain.uimodel.LeaderBoardUiModel
 import com.example.gameapplication.domain.uimodel.PlayerUiModel
 import com.example.gameapplication.domain.uimodel.RoomsUiModel
 import com.example.gameapplication.domain.uimodel.SocketPlayerUiModel
+import com.example.gameapplication.domain.uimodel.UserUiModel
+import com.example.gameapplication.domain.uimodel.WinnerUiModel
 import kotlin.String
 
 fun RoomsModel.toUiModel(): RoomsUiModel = RoomsUiModel(
@@ -55,6 +64,11 @@ fun Player.toUiModel() : PlayerUiModel = PlayerUiModel(
     score = this.score ?: 0,
     eliminated = this.eliminated ?: false
 )
+fun Winner.toUiModel() : WinnerUiModel = WinnerUiModel(
+    id = this.id.orEmpty(),
+    name = this.name.orEmpty(),
+    score = this.score ?: 0
+)
 fun GameDetailWinner.toUiModel() : GameDetailWinnerUiModel = GameDetailWinnerUiModel(
      id = this.id.orEmpty(),
     name = this.name.orEmpty(),
@@ -69,3 +83,35 @@ fun SocketEventResponse.GamePlayerJoined.toUiModel() : SocketPlayerUiModel = Soc
     userName = this.username.orEmpty(),
     isReady = false
 )
+
+fun Game.toUiModel() : GamesUiModel = GamesUiModel(
+            id = this.id.orEmpty(),
+            roomId = this.roomId.orEmpty(),
+            difficulty = this.difficulty.orEmpty(),
+            language = this.language.orEmpty(),
+            word = this.word.orEmpty(),
+            players = this.players?.map { it.toUiModel() }.orEmpty(),
+            winner = this.winner?.toUiModel() ?: WinnerUiModel(
+                id = "",
+                name = "",
+                score = 0
+            ),
+            createdAt = this.createdAt.orEmpty()
+        )
+
+fun LeaderboardModel.toUiModel() : LeaderBoardUiModel = LeaderBoardUiModel(
+    rank = this.rank ?: 0,
+    userId = this.userId.orEmpty(),
+    username = this.username.orEmpty(),
+    totalScore = this.totalScore ?: 0
+)
+
+fun UserModel.toUiModel() : UserUiModel = UserUiModel(
+    userId = this.userId.orEmpty(),
+    username = this.username.orEmpty(),
+    totalScore = this.totalScore,
+    totalGames = this.totalGames ?:0,
+    wins = this.wins ?:0,
+    losses = this.losses ?:0
+)
+
